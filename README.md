@@ -52,5 +52,11 @@ This project was built with AI assistance across the full workflow — design, c
 
 > **Human-in-the-loop:** all AI-generated output was reviewed, edited, and validated by the team before publishing. AI was an accelerator, not an author of final decisions.
 
+
+## License
+This project is released under the [MIT License](LICENSE). You are free to use, modify, and distribute it, provided the original copyright notice is retained.
+
 ---
 *Mockup by the AMAYA / DuoSpark team.*
+
+
