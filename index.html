@@ -1,0 +1,1892 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>আমায়া | AMAYA — Healthy Starts for Coastal Families</title>
+
+  <!-- Google Fonts: DM Sans (Sole primary typeface) & Noto Sans Bengali fallback -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            canopy: '#0a3922',
+            coral: '#ff643b',
+            indigo: '#460095',
+            leaf: '#1dbf73',
+            deepteal: '#003642',
+            orchid: '#f3b3fe',
+            skysignal: '#00b4dc',
+            aubergine: '#47264c',
+            ink: '#000000',
+            paper: '#ffffff',
+            ash: '#a6a6a6',
+            slate: '#7a7a7a',
+            graphite: '#3d3d3d',
+            charcoal: '#333333',
+            frost: '#e0e0e0',
+            cloud: '#f2f2f2',
+            lavender: '#eee2ff',
+            mint: '#d2f2e3',
+            skywash: '#ccf0f8',
+            sage: '#e4f7ee',
+            lilac: '#fdf0ff',
+            peach: '#ffede8',
+            cream: '#faf7e8',
+            sand: '#f4ece9',
+            waout: '#dcf8c6',
+          },
+          fontFamily: {
+            sans: ['"DM Sans"', '"Noto Sans Bengali"', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+            bn: ['"Noto Sans Bengali"', '"DM Sans"', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    :root {
+      --color-canopy-green: #0a3922;
+      --color-coral-pulse: #ff643b;
+      --color-indigo-bloom: #460095;
+      --color-leaf-bright: #1dbf73;
+      --color-deep-teal: #003642;
+      --color-lavender-mist: #eee2ff;
+      --color-mint-wash: #d2f2e3;
+      --color-sky-wash: #ccf0f8;
+      --color-sage-wash: #e4f7ee;
+      --color-lilac-wash: #fdf0ff;
+      --color-peach-wash: #ffede8;
+      --color-cream: #faf7e8;
+    }
+
+    html, body {
+      background-color: #eee2ff;
+      color: #000000;
+      font-family: 'DM Sans', 'Noto Sans Bengali', ui-sans-serif, system-ui, sans-serif;
+      font-feature-settings: "ss03";
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .track-display { letter-spacing: -0.028em; }
+    .track-heading { letter-spacing: -0.019em; }
+
+    /* Strict zero-shadow rule across the entire interface */
+    * { box-shadow: none !important; }
+
+    @keyframes waveBar {
+      0%, 100% { transform: scaleY(0.35); }
+      50% { transform: scaleY(1); }
+    }
+    @keyframes scanLine {
+      0% { transform: translateY(0%); opacity: 0.75; }
+      50% { opacity: 1; }
+      100% { transform: translateY(180px); opacity: 0.25; }
+    }
+    @keyframes keypointPulse {
+      0%, 100% { r: 3.5; opacity: 0.9; }
+      50% { r: 5.2; opacity: 1; }
+    }
+    @keyframes fadeSlideIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .wave-bar { animation: waveBar 0.8s ease-in-out infinite; transform-origin: center; }
+    .scan-line { animation: scanLine 2.4s linear infinite; }
+    .kp-dot { animation: keypointPulse 1.8s ease-in-out infinite; }
+    .step-panel { animation: fadeSlideIn 0.24s ease-out; }
+
+    #toast-container {
+      transition: all 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+  </style>
+</head>
+<body class="overflow-x-hidden selection:bg-mint selection:text-canopy">
+
+  <!-- =========================================================
+       CUSTOM TOAST MESSAGE BOX (Never uses alert() or confirm())
+  ========================================================== -->
+  <div id="toast-container" class="fixed top-20 right-5 z-50 pointer-events-none opacity-0 -translate-y-2">
+    <div class="bg-canopy text-paper px-5 py-3.5 rounded-[16px] border border-leaf/40 flex items-center gap-3 max-w-sm">
+      <span class="w-2.5 h-2.5 rounded-full bg-leaf shrink-0"></span>
+      <p id="toast-text" class="text-sm font-medium leading-snug"></p>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       1. STICKY WHITE TOP NAVIGATION BAR (#ffffff)
+  ========================================================== -->
+  <header class="sticky top-0 z-40 bg-paper border-b border-frost">
+    <div class="max-w-[1280px] mx-auto px-5 sm:px-8 lg:px-12 h-20 flex items-center justify-between gap-4">
+      <!-- Brand Mark -->
+      <a href="#top" class="flex items-center gap-3 focus:outline-none">
+        <div class="w-10 h-10 rounded-[8px] bg-mint flex items-center justify-center shrink-0">
+          <svg viewBox="0 0 36 36" class="w-6 h-6" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M18 4C18 4 8 15.2 8 22C8 27.5228 12.4772 32 18 32C23.5228 32 28 27.5228 28 22C28 15.2 18 4 18 4Z" fill="#0a3922" fill-opacity="0.12" stroke="#0a3922" stroke-width="2" stroke-linejoin="round"/>
+            <circle cx="18" cy="22.5" r="4.2" fill="#ffffff" stroke="#0a3922" stroke-width="1.8"/>
+            <path d="M18 18C18 15.6 19.8 13.8 22 13.6C21.8 15.8 20.1 17.8 18 18Z" fill="#1dbf73"/>
+          </svg>
+        </div>
+        <div class="leading-tight">
+          <div class="text-base font-bold text-canopy tracking-tight">আমায়া <span class="text-ash font-normal">|</span> AMAYA</div>
+          <div class="text-xs font-medium text-slate" data-i18n="nav_sub">Healthy Starts for Coastal Families</div>
+        </div>
+      </a>
+
+      <!-- Center Anchor Links -->
+      <nav class="hidden md:flex items-center gap-8 text-[14px] font-medium text-canopy">
+        <a href="#crisis" class="hover:text-indigo transition-colors" data-i18n="nav_crisis">The Crisis</a>
+        <a href="#toolkit" class="hover:text-indigo transition-colors" data-i18n="nav_toolkit">Care Toolkit</a>
+        <a href="#walkthrough" class="hover:text-indigo transition-colors" data-i18n="nav_journey">Guided Journey</a>
+      </nav>
+
+      <!-- Right: Synchronized EN / বাংলা Switcher + Outline Pill CTA -->
+      <div class="flex items-center gap-3">
+        <div class="inline-flex items-center bg-cloud rounded-full p-1" role="group" aria-label="Language Switcher">
+          <button onclick="setLanguage('en')" class="lang-en-btn px-3 py-1 rounded-full text-xs font-semibold bg-canopy text-paper transition-colors">EN</button>
+          <button onclick="setLanguage('bn')" class="lang-bn-btn px-3 py-1 rounded-full text-xs font-semibold text-graphite hover:text-ink transition-colors font-bn">বাংলা</button>
+        </div>
+        <a href="#walkthrough" class="hidden sm:inline-flex items-center justify-center bg-paper text-ink border border-ink rounded-[40px] px-5 py-2 text-[14px] font-medium hover:bg-mint transition-colors" data-i18n="nav_cta">
+          Try Care Demo
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- =========================================================
+         2. FULL-BLEED CANOPY GREEN HERO SECTION (#0a3922)
+    ========================================================== -->
+    <section class="bg-canopy text-paper py-16 sm:py-24 lg:py-28">
+      <div class="max-w-[1280px] mx-auto px-5 sm:px-8 lg:px-12">
+        <div class="grid lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+
+          <!-- Left Column -->
+          <div class="lg:col-span-7 space-y-7">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-leaf text-mint text-xs font-semibold tracking-wide uppercase">
+              <span class="w-2 h-2 rounded-full bg-leaf"></span>
+              <span data-i18n="hero_pill">COASTAL MATERNAL &amp; CHILD CARE</span>
+            </div>
+
+            <h1 class="text-[44px] sm:text-[62px] lg:text-[72px] font-medium leading-[1.04] track-display text-paper" data-i18n="hero_title">
+              Protecting every child from <span class="text-leaf">invisible water salt</span>, from womb to age 3
+            </h1>
+
+            <p class="text-[17px] sm:text-[18px] leading-[1.48] text-mint max-w-[540px] font-normal" data-i18n="hero_body">
+              Salty coastal wells quietly raise pregnancy blood pressure and cause early, low-weight births. AMAYA gives mothers simple daily water, food, and early-play guidance on any mobile phone—no sensors required.
+            </p>
+
+            <!-- Coral Pulse Primary CTA + Ghost Outline Button -->
+            <div class="flex flex-wrap items-center gap-4 pt-1">
+              <a href="#walkthrough" class="inline-flex items-center justify-center bg-coral text-paper rounded-[40px] px-7 py-3.5 text-[16px] font-semibold hover:opacity-90 transition-opacity" data-i18n="hero_cta_primary">
+                Start 60-Second Guided Journey
+              </a>
+              <a href="#toolkit" class="inline-flex items-center justify-center bg-transparent text-paper border border-paper rounded-[40px] px-7 py-3.5 text-[16px] font-medium hover:bg-paper/10 transition-colors" data-i18n="hero_cta_secondary">
+                See How It Works
+              </a>
+            </div>
+
+            <!-- Concise 4-Pill UN SDG Strip directly inside Hero -->
+            <div class="pt-3 flex flex-wrap items-center gap-2">
+              <span class="text-xs font-semibold text-mint/90 mr-1" data-i18n="hero_sdg_label">Advancing UN SDGs:</span>
+              <span class="px-3 py-1 rounded-full bg-paper/10 border border-leaf/40 text-mint text-xs font-semibold" data-i18n="hero_sdg_3">SDG 3 • Good Health</span>
+              <span class="px-3 py-1 rounded-full bg-paper/10 border border-leaf/40 text-mint text-xs font-semibold" data-i18n="hero_sdg_6">SDG 6 • Clean Water</span>
+              <span class="px-3 py-1 rounded-full bg-paper/10 border border-leaf/40 text-mint text-xs font-semibold" data-i18n="hero_sdg_13">SDG 13 • Climate Action</span>
+              <span class="px-3 py-1 rounded-full bg-paper/10 border border-leaf/40 text-mint text-xs font-semibold" data-i18n="hero_sdg_10">SDG 10 • Reduced Inequalities</span>
+            </div>
+          </div>
+
+          <!-- Right Column: Layered Flat WhatsApp/Web Phone Mockup + Coastal Care Card -->
+          <div class="lg:col-span-5">
+            <div class="relative rounded-[24px] bg-[#134d31] p-6 sm:p-8 overflow-hidden space-y-4">
+              <div class="absolute -right-12 -top-12 w-56 h-56 rounded-full bg-leaf/25 pointer-events-none"></div>
+              <div class="absolute -left-10 -bottom-10 w-44 h-44 rounded-full bg-leaf/15 pointer-events-none"></div>
+
+              <!-- Warm Coastal Mother & Health Worker Card -->
+              <div class="relative bg-mint text-canopy rounded-[16px] p-4 flex items-center gap-3.5">
+                <div class="w-12 h-12 rounded-[12px] bg-canopy text-paper flex items-center justify-center shrink-0">
+                  <svg viewBox="0 0 28 28" class="w-7 h-7" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <circle cx="10" cy="9" r="3.5" stroke="#d2f2e3" stroke-width="1.8"/>
+                    <path d="M4.5 21C4.5 17.5 7 15.5 10 15.5C13 15.5 15.5 17.5 15.5 21" stroke="#d2f2e3" stroke-width="1.8" stroke-linecap="round"/>
+                    <circle cx="19.5" cy="12" r="2.5" stroke="#1dbf73" stroke-width="1.8"/>
+                    <path d="M16 21C16 18.8 17.5 17.5 19.5 17.5C21.5 17.5 23 18.8 23 21" stroke="#1dbf73" stroke-width="1.8" stroke-linecap="round"/>
+                  </svg>
+                </div>
+                <div class="leading-snug">
+                  <div class="text-xs font-bold uppercase tracking-wide text-deepteal" data-i18n="hero_card_tag">Koyra Coastal Care Circle</div>
+                  <div class="text-sm font-bold text-canopy" data-i18n="hero_card_title">Amina &amp; Community Health Worker</div>
+                  <div class="text-xs text-graphite" data-i18n="hero_card_sub">Connected from week 28 of pregnancy through age 3</div>
+                </div>
+              </div>
+
+              <!-- Flat WhatsApp/Web Phone Mockup (#ffffff, 16px radius, 0 shadow) -->
+              <div class="relative bg-paper rounded-[16px] border border-frost overflow-hidden text-ink">
+                <div class="bg-canopy text-paper px-4 py-3 flex items-center justify-between">
+                  <div class="flex items-center gap-2.5">
+                    <div class="w-8 h-8 rounded-full bg-leaf text-canopy font-bold text-xs flex items-center justify-center">A</div>
+                    <div class="leading-tight">
+                      <div class="text-sm font-semibold" data-i18n="hero_phone_title">AMAYA Care • Koyra</div>
+                      <div class="text-[11px] text-mint" data-i18n="hero_phone_sub">Active • Works on Any Phone</div>
+                    </div>
+                  </div>
+                  <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-paper/15 text-mint" data-i18n="hero_phone_tag">Womb → Age 3</span>
+                </div>
+
+                <div class="p-4 space-y-3 bg-paper">
+                  <!-- Incoming White Bubble with 1px #e0e0e0 border -->
+                  <div class="bg-paper border border-frost rounded-[16px] rounded-tl-[4px] p-3.5 max-w-[92%]">
+                    <div class="text-xs font-bold text-leaf mb-1">AMAYA</div>
+                    <p class="text-[13px] leading-[1.45] text-charcoal" data-i18n="hero_chat_in">
+                      Good morning, Amina! Your tube-well water is extra salty this week. Drink 3 liters of stored rainwater today and eat a banana with lunch to protect you and Baby Rafi.
+                    </p>
+                    <div class="text-[10px] text-slate text-right mt-1">09:14 AM</div>
+                  </div>
+
+                  <!-- Outgoing Mint Bubble (#dcf8c6) -->
+                  <div class="bg-waout rounded-[16px] rounded-tr-[4px] p-3.5 max-w-[88%] ml-auto">
+                    <div class="text-xs font-bold text-canopy mb-1" data-i18n="hero_chat_sender">Amina (Mother)</div>
+                    <p class="text-[13px] leading-[1.45] text-ink" data-i18n="hero_chat_out">
+                      Thank you! I drank rainwater today and finished Rafi's 15-second play check ✓
+                    </p>
+                    <div class="text-[10px] text-graphite text-right mt-1">09:16 AM ✓✓</div>
+                  </div>
+
+                  <div class="bg-sage rounded-[12px] px-3.5 py-2.5 text-center text-xs font-semibold text-canopy" data-i18n="hero_chat_footer">
+                    100% Private • Simple Daily Guidance • Local Doctor Support
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         3. PHASE 1 — THE HIDDEN COASTAL CRISIS (#crisis)
+    ========================================================== -->
+    <section id="crisis" class="bg-paper py-16 sm:py-24">
+      <div class="max-w-[1280px] mx-auto px-5 sm:px-8 lg:px-12 space-y-12">
+        <div class="max-w-3xl mx-auto text-center space-y-4">
+          <span class="inline-block px-3.5 py-1 rounded-full bg-peach text-canopy text-xs font-semibold uppercase tracking-wide" data-i18n="prob_pill">The Hidden Coastal Crisis</span>
+          <h2 class="text-[34px] sm:text-[48px] font-medium leading-[1.14] track-heading text-canopy" data-i18n="prob_title">
+            Why salty drinking water hurts mothers and growing babies
+          </h2>
+          <p class="text-[16px] sm:text-[18px] text-graphite leading-relaxed" data-i18n="prob_sub">
+            Across coastal river deltas, rising seawater seeps into family wells and ponds—turning everyday drinking water into an invisible danger during pregnancy and early childhood.
+          </p>
+        </div>
+
+        <!-- 3 Bold Stat Cards -->
+        <div class="grid md:grid-cols-3 gap-6">
+          <div class="bg-lavender rounded-[24px] p-7 space-y-2">
+            <div class="text-xs font-bold uppercase tracking-wide text-indigo" data-i18n="stat1_tag">Delta Population at Risk</div>
+            <div class="text-[40px] sm:text-[48px] font-bold leading-none track-display text-canopy" data-i18n="stat1_num">20–35M</div>
+            <p class="text-sm text-aubergine leading-relaxed pt-1" data-i18n="stat1_desc">
+              Coastal people exposed to saltwater intrusion across Bangladesh's southwest delta alone.
+            </p>
+          </div>
+
+          <div class="bg-sage rounded-[24px] p-7 space-y-2">
+            <div class="text-xs font-bold uppercase tracking-wide text-deepteal" data-i18n="stat2_tag">Dry-Season Well Salt</div>
+            <div class="text-[40px] sm:text-[48px] font-bold leading-none track-display text-canopy" data-i18n="stat2_num">600–1,000+</div>
+            <p class="text-sm text-graphite leading-relaxed pt-1" data-i18n="stat2_desc">
+              Milligrams of sodium per liter in coastal wells—3x to 5x higher than the 200 mg/L safe drinking limit.
+            </p>
+          </div>
+
+          <div class="bg-lilac rounded-[24px] p-7 space-y-2">
+            <div class="text-xs font-bold uppercase tracking-wide text-indigo" data-i18n="stat3_tag">Maternal &amp; Birth Impact</div>
+            <div class="text-[40px] sm:text-[48px] font-bold leading-none track-display text-canopy" data-i18n="stat3_num">~4x Risk</div>
+            <p class="text-sm text-aubergine leading-relaxed pt-1" data-i18n="stat3_desc">
+              Higher likelihood of dangerous pregnancy blood pressure, early birth, and low birth weight.
+            </p>
+          </div>
+        </div>
+
+        <!-- 2x2 Pastel Feature Cards (#d2f2e3, #ccf0f8, #ffede8, #faf7e8) -->
+        <div class="grid md:grid-cols-2 gap-6">
+          <!-- Card 1: Mint Wash (#d2f2e3) -->
+          <div class="bg-mint rounded-[24px] p-8 flex flex-col justify-between gap-6">
+            <div class="space-y-2">
+              <span class="inline-block px-3 py-1 rounded-full bg-paper text-canopy text-xs font-semibold" data-i18n="p1_tag">During Pregnancy</span>
+              <h3 class="text-[28px] sm:text-[32px] font-bold leading-[1.2] track-heading text-canopy" data-i18n="p1_title">High Pregnancy Blood Pressure</h3>
+              <p class="text-[16px] text-graphite leading-[1.45]" data-i18n="p1_desc">
+                Drinking salty well water every day raises a pregnant mother's blood pressure up to 4 times higher—putting both mother and unborn baby in danger.
+              </p>
+            </div>
+            <div class="bg-paper rounded-[16px] p-5 border border-frost space-y-2.5">
+              <div class="flex items-center justify-between text-xs font-bold text-canopy">
+                <span data-i18n="p1_v_left">Coastal Well Salt Level</span>
+                <span class="px-2.5 py-0.5 rounded-full bg-peach text-canopy" data-i18n="p1_v_badge">Up to 4x–5x Safe Limit</span>
+              </div>
+              <div class="w-full h-3 bg-cloud rounded-full overflow-hidden">
+                <div class="bg-canopy h-full rounded-full" style="width: 84%;"></div>
+              </div>
+              <p class="text-xs text-slate" data-i18n="p1_v_note">Millions of coastal families drink this water every dry season without knowing.</p>
+            </div>
+          </div>
+
+          <!-- Card 2: Sky Wash (#ccf0f8) -->
+          <div class="bg-skywash rounded-[24px] p-8 flex flex-col justify-between gap-6">
+            <div class="space-y-2">
+              <span class="inline-block px-3 py-1 rounded-full bg-paper text-deepteal text-xs font-semibold" data-i18n="p2_tag">At Birth</span>
+              <h3 class="text-[28px] sm:text-[32px] font-bold leading-[1.2] track-heading text-deepteal" data-i18n="p2_title">Early Birth &amp; Low Birth Weight</h3>
+              <p class="text-[16px] text-graphite leading-[1.45]" data-i18n="p2_desc">
+                High salt stress makes babies arrive weeks before their due date and at a low birth weight, leaving tiny newborns fragile in rural clinics.
+              </p>
+            </div>
+            <div class="bg-paper rounded-[16px] p-5 border border-frost space-y-2.5">
+              <div class="flex items-center justify-between text-xs font-bold text-deepteal">
+                <span data-i18n="p2_v_left">Healthy Full-Term Birth</span>
+                <span class="px-2.5 py-0.5 rounded-full bg-skywash text-deepteal" data-i18n="p2_v_badge">35 Weeks • 2.2 kg Risk</span>
+              </div>
+              <div class="w-full h-3 bg-cloud rounded-full overflow-hidden">
+                <div class="bg-deepteal h-full rounded-full" style="width: 72%;"></div>
+              </div>
+              <p class="text-xs text-slate" data-i18n="p2_v_note">Babies born under 2.5 kg need gentle extra tracking during their first 3 years.</p>
+            </div>
+          </div>
+
+          <!-- Card 3: Peach Wash (#ffede8) -->
+          <div class="bg-peach rounded-[24px] p-8 flex flex-col justify-between gap-6">
+            <div class="space-y-2">
+              <span class="inline-block px-3 py-1 rounded-full bg-paper text-canopy text-xs font-semibold" data-i18n="p3_tag">Ages 0 to 3 Years</span>
+              <h3 class="text-[28px] sm:text-[32px] font-bold leading-[1.2] track-heading text-canopy" data-i18n="p3_title">Early Movement &amp; Speech Delays</h3>
+              <p class="text-[16px] text-graphite leading-[1.45]" data-i18n="p3_desc">
+                Early delays in hand movement, crawling, or talking often go unnoticed until school age—missing the best years when simple home play helps most.
+              </p>
+            </div>
+            <div class="bg-paper rounded-[16px] p-5 border border-frost space-y-2.5">
+              <div class="flex flex-wrap gap-2">
+                <span class="px-3 py-1 rounded-full bg-mint text-canopy text-xs font-semibold" data-i18n="p3_chip1">Hand &amp; Body Movement</span>
+                <span class="px-3 py-1 rounded-full bg-skywash text-deepteal text-xs font-semibold" data-i18n="p3_chip2">Early Words &amp; Hearing</span>
+                <span class="px-3 py-1 rounded-full bg-lilac text-indigo text-xs font-semibold" data-i18n="p3_chip3">Learning &amp; Play</span>
+              </div>
+              <p class="text-xs text-slate" data-i18n="p3_v_note">Catching a delay at 14 months makes recovery faster and easier for families.</p>
+            </div>
+          </div>
+
+          <!-- Card 4: Cream (#faf7e8) -->
+          <div class="bg-cream rounded-[24px] p-8 flex flex-col justify-between gap-6">
+            <div class="space-y-2">
+              <span class="inline-block px-3 py-1 rounded-full bg-paper text-canopy text-xs font-semibold" data-i18n="p4_tag">Broken Care Chain</span>
+              <h3 class="text-[28px] sm:text-[32px] font-bold leading-[1.2] track-heading text-canopy" data-i18n="p4_title">The Womb-to-Toddler Care Gap</h3>
+              <p class="text-[16px] text-graphite leading-[1.45]" data-i18n="p4_desc">
+                Pregnancy checkups rarely ask about salty water, and baby clinics never see what happened before birth. AMAYA connects both in one caring record.
+              </p>
+            </div>
+            <div class="bg-paper rounded-[16px] p-5 border border-frost space-y-2.5">
+              <div class="flex items-center justify-between text-xs font-bold">
+                <span class="px-2.5 py-1 rounded-lg bg-cloud text-charcoal" data-i18n="p4_v_left">Pregnancy Care</span>
+                <span class="text-leaf font-bold" data-i18n="p4_v_mid">── AMAYA Link ──</span>
+                <span class="px-2.5 py-1 rounded-lg bg-mint text-canopy" data-i18n="p4_v_right">Baby Care (0–3y)</span>
+              </div>
+              <p class="text-xs text-slate" data-i18n="p4_v_note">One continuous story shared safely with your local health worker and doctor.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         4. INTERACTIVE INDIGO BLOOM & LAVENDER TOOLKIT (#toolkit)
+    ========================================================== -->
+    <section id="toolkit" class="bg-lavender py-16 sm:py-24">
+      <div class="max-w-[1280px] mx-auto px-5 sm:px-8 lg:px-12 space-y-12">
+        <div class="max-w-2xl space-y-3">
+          <span class="inline-block px-3.5 py-1 rounded-full bg-orchid/50 text-indigo text-xs font-semibold uppercase tracking-wide" data-i18n="tk_pill">Care Toolkit</span>
+          <h2 class="text-[36px] sm:text-[48px] font-medium leading-[1.12] track-heading text-indigo" data-i18n="tk_title">
+            <strong class="font-bold">Four</strong> simple tools for every coastal family
+          </h2>
+          <p class="text-[16px] sm:text-[18px] text-aubergine leading-relaxed" data-i18n="tk_sub">
+            Click any tool below to see how AMAYA supports mothers at home and connects families to local doctors when extra care is needed.
+          </p>
+        </div>
+
+        <div class="grid lg:grid-cols-12 gap-8 items-start">
+          <!-- Left Column: 4 Interactive Checklist Items -->
+          <div class="lg:col-span-5 space-y-3">
+            <button onclick="selectToolkit(0)" data-tk="0" class="tk-item w-full text-left flex items-center gap-3.5 p-4 rounded-[16px] bg-paper text-canopy transition-colors">
+              <span class="w-7 h-7 rounded-[8px] bg-indigo text-paper flex items-center justify-center shrink-0 text-xs font-bold">1</span>
+              <span class="text-[18px] sm:text-[20px] font-medium leading-snug" data-i18n="tk_item_1">Sensor-Free Water Salt Check</span>
+            </button>
+            <button onclick="selectToolkit(1)" data-tk="1" class="tk-item w-full text-left flex items-center gap-3.5 p-4 rounded-[16px] bg-transparent hover:bg-paper/60 text-canopy transition-colors">
+              <span class="w-7 h-7 rounded-[8px] bg-indigo text-paper flex items-center justify-center shrink-0 text-xs font-bold">2</span>
+              <span class="text-[18px] sm:text-[20px] font-medium leading-snug" data-i18n="tk_item_2">Daily Water &amp; Kitchen Plan</span>
+            </button>
+            <button onclick="selectToolkit(2)" data-tk="2" class="tk-item w-full text-left flex items-center gap-3.5 p-4 rounded-[16px] bg-transparent hover:bg-paper/60 text-canopy transition-colors">
+              <span class="w-7 h-7 rounded-[8px] bg-indigo text-paper flex items-center justify-center shrink-0 text-xs font-bold">3</span>
+              <span class="text-[18px] sm:text-[20px] font-medium leading-snug" data-i18n="tk_item_3">15-Second Home Play Check</span>
+            </button>
+            <button onclick="selectToolkit(3)" data-tk="3" class="tk-item w-full text-left flex items-center gap-3.5 p-4 rounded-[16px] bg-transparent hover:bg-paper/60 text-canopy transition-colors">
+              <span class="w-7 h-7 rounded-[8px] bg-indigo text-paper flex items-center justify-center shrink-0 text-xs font-bold">4</span>
+              <span class="text-[18px] sm:text-[20px] font-medium leading-snug" data-i18n="tk_item_4">Doctor-Ready 1-Page Summary</span>
+            </button>
+          </div>
+
+          <!-- Right Column: Live Interactive Preview Card -->
+          <div class="lg:col-span-7">
+            <div id="tk-room" class="bg-mint rounded-[24px] p-8 space-y-6 transition-colors">
+              <div class="flex items-center justify-between gap-4">
+                <span id="tk-badge" class="px-3.5 py-1 rounded-full bg-paper text-canopy text-xs font-semibold">Tool 01 • Everyday Water Safety</span>
+                <span class="text-xs font-semibold text-graphite" data-i18n="tk_tag_right">Simple &amp; Hardware-Free</span>
+              </div>
+              <div class="space-y-2">
+                <h3 id="tk-heading" class="text-[28px] sm:text-[32px] font-bold leading-[1.2] track-heading text-canopy">
+                  Know if your well water is safe without buying any testing kit
+                </h3>
+                <p id="tk-desc" class="text-[16px] text-graphite leading-relaxed">
+                  Just share your village, water source, and a quick voice note on how the water tastes. AMAYA checks local dry-season weather and warns you right away if salt levels are unsafe for pregnancy.
+                </p>
+              </div>
+              <div id="tk-visual" class="bg-paper rounded-[16px] p-5 border border-frost space-y-3"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         5. 60-SECOND GUIDED FAMILY JOURNEY (#walkthrough)
+    ========================================================== -->
+    <section id="walkthrough" class="bg-paper py-16 sm:py-24">
+      <div class="max-w-[1280px] mx-auto px-5 sm:px-8 lg:px-12 space-y-10">
+
+        <!-- Header + Synchronized EN / বাংলা Switcher + Next Step & Auto-Play -->
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+          <div class="space-y-2 max-w-2xl">
+            <span class="inline-block px-3.5 py-1 rounded-full bg-mint text-canopy text-xs font-semibold uppercase tracking-wide" data-i18n="demo_pill">Interactive Care Journey</span>
+            <h2 class="text-[34px] sm:text-[44px] font-medium leading-[1.14] track-heading text-canopy" data-i18n="demo_title">
+              60-Second Guided Family Journey
+            </h2>
+            <p class="text-[16px] text-graphite" data-i18n="demo_sub">
+              Follow <strong>Amina (28 weeks pregnant, Koyra, Khulna)</strong> and <strong>Baby Rafi (14 months old)</strong> step by step—no login needed.
+            </p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-3 shrink-0">
+            <!-- Synchronized EN / বাংলা Toggle -->
+            <div class="inline-flex items-center bg-lavender rounded-full p-1" role="group" aria-label="Demo Language Switcher">
+              <button onclick="setLanguage('en')" class="lang-en-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-canopy text-paper transition-colors">EN</button>
+              <button onclick="setLanguage('bn')" class="lang-bn-btn px-3.5 py-1.5 rounded-full text-xs font-semibold text-graphite hover:text-ink transition-colors font-bn">বাংলা</button>
+            </div>
+
+            <button id="btn-autoplay" onclick="toggleAutoPlay()" class="px-5 py-2.5 rounded-[40px] border border-ink bg-paper text-ink text-sm font-medium hover:bg-cloud transition-colors" data-i18n="btn_autoplay">
+              Auto-Play Story
+            </button>
+            <button id="btn-demo-next" onclick="nextStep()" class="px-6 py-2.5 rounded-[40px] bg-coral text-paper text-sm font-semibold hover:opacity-90 transition-opacity" data-i18n="btn_next">
+              Next Step →
+            </button>
+          </div>
+        </div>
+
+        <!-- 5-Step Stepper Bar -->
+        <div class="bg-lavender rounded-[24px] p-3 flex flex-wrap gap-2" id="stepper-bar">
+          <button onclick="goToStep(1)" data-step="1" class="step-pill flex-1 min-w-[140px] px-4 py-2.5 rounded-[40px] text-xs sm:text-sm font-semibold transition-colors text-center" data-i18n="step_tab_1">
+            1. Water Salt Check
+          </button>
+          <button onclick="goToStep(2)" data-step="2" class="step-pill flex-1 min-w-[140px] px-4 py-2.5 rounded-[40px] text-xs sm:text-sm font-semibold transition-colors text-center" data-i18n="step_tab_2">
+            2. Water &amp; Kitchen Plan
+          </button>
+          <button onclick="goToStep(3)" data-step="3" class="step-pill flex-1 min-w-[140px] px-4 py-2.5 rounded-[40px] text-xs sm:text-sm font-semibold transition-colors text-center" data-i18n="step_tab_3">
+            3. Birth Handover
+          </button>
+          <button onclick="goToStep(4)" data-step="4" class="step-pill flex-1 min-w-[140px] px-4 py-2.5 rounded-[40px] text-xs sm:text-sm font-semibold transition-colors text-center" data-i18n="step_tab_4">
+            4. 15s Home Play Check
+          </button>
+          <button onclick="goToStep(5)" data-step="5" class="step-pill flex-1 min-w-[140px] px-4 py-2.5 rounded-[40px] text-xs sm:text-sm font-semibold transition-colors text-center" data-i18n="step_tab_5">
+            5. Doctor Summary
+          </button>
+        </div>
+
+        <!-- 2-Column Guided Demo Workspace -->
+        <div class="grid lg:grid-cols-12 gap-8 items-start">
+
+          <!-- LEFT: Interactive Mobile Screen inside Mint Wash Room (7 cols) -->
+          <div class="lg:col-span-7 bg-mint rounded-[24px] p-5 sm:p-8">
+            <div class="bg-paper rounded-[16px] border border-frost overflow-hidden max-w-[520px] mx-auto">
+              <!-- Mobile Header -->
+              <div class="bg-canopy text-paper px-5 py-3.5 flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                  <div id="app-avatar" class="w-8 h-8 rounded-full bg-leaf text-canopy font-bold text-xs flex items-center justify-center">A</div>
+                  <div class="leading-tight">
+                    <div id="app-persona" class="text-sm font-semibold">Amina (28 Weeks Pregnant)</div>
+                    <div id="app-sub" class="text-[11px] text-mint">Koyra, Khulna • Mother's View</div>
+                  </div>
+                </div>
+                <span id="app-step-tag" class="text-[11px] font-semibold px-3 py-1 rounded-full bg-paper/15 text-mint">Step 1 of 5</span>
+              </div>
+
+              <!-- Mobile Screen Body -->
+              <div class="p-5 sm:p-6 min-h-[510px] flex flex-col justify-between">
+
+                <!-- ========== STEP 1: DAILY WATER SALT CHECK (Simple Consumer Language) ========== -->
+                <div id="step-1" class="step-panel space-y-5">
+                  <div>
+                    <h3 class="text-xl font-bold text-canopy track-heading" data-i18n="s1_title">Daily Water Salt Check</h3>
+                    <p class="text-sm text-slate mt-0.5" data-i18n="s1_sub">Choose your village, water source, and taste—or tap the Voice Check-In button.</p>
+                  </div>
+
+                  <div class="space-y-3">
+                    <div>
+                      <label class="block text-xs font-semibold text-graphite mb-1" data-i18n="s1_lbl_village">Your Village</label>
+                      <select id="s1-zone" onchange="updateStep1()" class="w-full rounded-[12px] border border-frost bg-paper px-3.5 py-2.5 text-sm font-medium text-ink focus:outline-none focus:border-canopy">
+                        <option value="koyra" selected data-i18n="s1_opt_koyra">Koyra, Khulna (Dry Coastal Belt)</option>
+                        <option value="shyamnagar" data-i18n="s1_opt_shyam">Shyamnagar, Satkhira (High Salt Belt)</option>
+                      </select>
+                    </div>
+                    <div class="grid grid-cols-2 gap-3">
+                      <div>
+                        <label class="block text-xs font-semibold text-graphite mb-1" data-i18n="s1_lbl_source">Water Source</label>
+                        <select id="s1-source" onchange="updateStep1()" class="w-full rounded-[12px] border border-frost bg-paper px-3.5 py-2.5 text-sm font-medium text-ink focus:outline-none focus:border-canopy">
+                          <option value="shallow" selected data-i18n="s1_src_shallow">Shallow Tube-Well</option>
+                          <option value="pond" data-i18n="s1_src_pond">Pond</option>
+                          <option value="rain" data-i18n="s1_src_rain">Rainwater Jar</option>
+                        </select>
+                      </div>
+                      <div>
+                        <label class="block text-xs font-semibold text-graphite mb-1" data-i18n="s1_lbl_taste">How Does It Taste?</label>
+                        <select id="s1-taste" onchange="updateStep1()" class="w-full rounded-[12px] border border-frost bg-paper px-3.5 py-2.5 text-sm font-medium text-ink focus:outline-none focus:border-canopy">
+                          <option value="salty" selected data-i18n="s1_tst_salty">Clearly Salty</option>
+                          <option value="slightly" data-i18n="s1_tst_slight">Slightly Salty</option>
+                          <option value="sweet" data-i18n="s1_tst_sweet">Sweet</option>
+                        </select>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Voice Check-In Button -->
+                  <div class="bg-sage rounded-[16px] p-4 space-y-3">
+                    <button id="btn-voice" onclick="simulateVoice()" class="w-full py-2.5 px-4 rounded-[40px] border border-canopy bg-paper text-canopy text-sm font-semibold flex items-center justify-center gap-2 hover:bg-mint transition-colors">
+                      <span>🎙</span>
+                      <span id="voice-label" data-i18n="s1_voice_btn">Voice Check-In</span>
+                    </button>
+                    <div id="voice-waves" class="hidden flex items-center justify-center gap-1 h-5">
+                      <span class="w-1 h-3 bg-canopy rounded-full wave-bar"></span>
+                      <span class="w-1 h-5 bg-leaf rounded-full wave-bar" style="animation-delay:.15s"></span>
+                      <span class="w-1 h-4 bg-canopy rounded-full wave-bar" style="animation-delay:.3s"></span>
+                      <span class="w-1 h-5 bg-leaf rounded-full wave-bar" style="animation-delay:.45s"></span>
+                    </div>
+                    <div id="voice-text" class="hidden bg-paper rounded-[12px] p-3 border border-frost text-xs text-ink">
+                      <span class="text-[10px] font-bold uppercase text-leaf block mb-0.5" data-i18n="s1_voice_tag">Amina's Voice Check-In:</span>
+                      <span id="voice-quote" data-i18n="s1_voice_quote">“I am calling from Koyra—our tube-well water tastes very salty today.”</span>
+                    </div>
+                  </div>
+
+                  <!-- Plain-Language Output Card -->
+                  <div id="s1-gauge-box" class="bg-peach rounded-[16px] p-4 space-y-2.5">
+                    <div class="flex items-center justify-between">
+                      <span class="text-xs font-bold uppercase text-canopy" data-i18n="s1_res_label">Today's Water Guidance</span>
+                      <span id="s1-badge" class="px-2.5 py-0.5 rounded-full bg-paper text-canopy text-xs font-bold">HIGH SALT</span>
+                    </div>
+                    <div id="s1-headline" class="text-base sm:text-lg font-bold text-canopy leading-snug">
+                      Your water has too much salt for pregnancy today—switch to stored rainwater for drinking.
+                    </div>
+                    <div class="w-full h-2.5 bg-paper rounded-full overflow-hidden">
+                      <div id="s1-bar" class="h-full bg-canopy rounded-full transition-all duration-300" style="width:84%"></div>
+                    </div>
+                    <p id="s1-note" class="text-xs text-charcoal font-medium leading-relaxed">
+                      Too much water salt can raise your blood pressure and make baby arrive early. Let's keep both of you safe today.
+                    </p>
+                  </div>
+                </div>
+
+                <!-- ========== STEP 2: DAILY WATER & KITCHEN PLAN (Simple Consumer Language) ========== -->
+                <div id="step-2" class="step-panel hidden space-y-5">
+                  <div>
+                    <h3 class="text-xl font-bold text-canopy track-heading" data-i18n="s2_title">Daily Water &amp; Kitchen Plan</h3>
+                    <p class="text-sm text-slate mt-0.5" data-i18n="s2_sub">Switch between Freshwater Available and Dry-Season Water Scarcity.</p>
+                  </div>
+
+                  <!-- Mode Toggle -->
+                  <div class="grid grid-cols-2 gap-2 bg-cloud p-1.5 rounded-[40px]">
+                    <button id="s2-btn-fresh" onclick="setScarcity(false)" class="py-2 px-3 rounded-[40px] text-xs font-semibold text-graphite transition-colors" data-i18n="s2_btn_rain">
+                      Freshwater Available
+                    </button>
+                    <button id="s2-btn-scarce" onclick="setScarcity(true)" class="py-2 px-3 rounded-[40px] text-xs font-semibold bg-canopy text-paper transition-colors" data-i18n="s2_btn_dry">
+                      Dry-Season Water Scarcity
+                    </button>
+                  </div>
+
+                  <!-- Simple Daily Salt Balance Bar -->
+                  <div class="bg-cream rounded-[16px] p-4 space-y-3">
+                    <div class="flex items-center justify-between text-xs font-bold text-canopy">
+                      <span data-i18n="s2_meter_lbl">Daily Salt Balance</span>
+                      <span id="s2-total" class="px-2.5 py-0.5 rounded-full bg-paper text-canopy">Balanced Safely</span>
+                    </div>
+                    <div class="w-full h-4 bg-paper rounded-full overflow-hidden flex">
+                      <div id="s2-bar-water" class="h-full bg-deepteal transition-all duration-300" style="width:62%"></div>
+                      <div id="s2-bar-food" class="h-full bg-leaf transition-all duration-300" style="width:22%"></div>
+                    </div>
+                    <div class="flex justify-between text-xs text-graphite">
+                      <span id="s2-water-lbl">Drinking Water: Mixed Carefully</span>
+                      <span id="s2-food-lbl">Kitchen Meals: Low-Salt Plan</span>
+                    </div>
+                  </div>
+
+                  <!-- Practical Everyday Water & Local Food Tips -->
+                  <div class="space-y-2.5">
+                    <div class="bg-sage rounded-[16px] p-3.5 text-xs space-y-1">
+                      <div class="font-bold text-canopy" data-i18n="s2_tip1_h">1. Practical Daily Water Mixing</div>
+                      <p id="s2-ration" class="text-graphite leading-relaxed">Save 3 liters of rainwater strictly for your drinking bottle today, and avoid cooking rice broth with salty tube-well water.</p>
+                    </div>
+                    <div class="bg-skywash rounded-[16px] p-3.5 text-xs space-y-1">
+                      <div class="font-bold text-deepteal" data-i18n="s2_tip2_h">2. Local Kitchen &amp; Food Swaps</div>
+                      <p id="s2-nut" class="text-graphite leading-relaxed">Skip salty dried fish (shutki) and extra table salt; add banana, green banana (kachkola), and lentils to protect your blood pressure.</p>
+                    </div>
+                  </div>
+
+                  <!-- 1-Tap Community Safe Water Request -->
+                  <button id="btn-ngo-a2a" onclick="requestWaterDelivery()" class="w-full py-3 px-5 rounded-[40px] bg-coral text-paper text-sm font-semibold hover:opacity-90 transition-opacity" data-i18n="s2_cta">
+                    Request Community Safe Water Point
+                  </button>
+                </div>
+
+                <!-- ========== STEP 3: SAFE BIRTH & BABY HANDOVER ========== -->
+                <div id="step-3" class="step-panel hidden space-y-5">
+                  <div>
+                    <h3 class="text-xl font-bold text-canopy track-heading" data-i18n="s3_title">Safe Birth &amp; Baby Handover</h3>
+                    <p class="text-sm text-slate mt-0.5" data-i18n="s3_sub">Carry Amina's pregnancy water history smoothly into Baby Rafi's child profile.</p>
+                  </div>
+
+                  <!-- Pregnancy Memory Card -->
+                  <div class="bg-peach rounded-[16px] p-4 space-y-2">
+                    <div class="flex items-center justify-between text-xs font-bold text-canopy">
+                      <span data-i18n="s3_preg_tag">Pregnancy Care Record</span>
+                      <span class="px-2.5 py-0.5 rounded-full bg-paper" data-i18n="s3_preg_badge">High-Salt Dry Season</span>
+                    </div>
+                    <div class="text-sm font-bold text-ink" data-i18n="s3_preg_name">Amina (28 Weeks) • Koyra, Khulna</div>
+                    <p class="text-xs text-graphite leading-relaxed" data-i18n="s3_preg_desc">
+                      Exposed to salty tube-well water during pregnancy and followed daily rainwater &amp; local food guidance.
+                    </p>
+                  </div>
+
+                  <!-- Action Button -->
+                  <button id="btn-handover" onclick="runBirthHandover()" class="w-full py-3.5 px-5 rounded-[40px] bg-coral text-paper text-sm font-semibold hover:opacity-90 transition-opacity" data-i18n="s3_cta">
+                    Advance Timeline: Birth → Month 14
+                  </button>
+
+                  <!-- Baby Rafi Profile Card -->
+                  <div id="s3-rafi" class="hidden bg-mint rounded-[16px] p-4 space-y-3 step-panel">
+                    <div class="flex items-center justify-between">
+                      <div class="font-bold text-canopy text-sm" data-i18n="s3_rafi_title">✓ Baby Rafi • 14 Months Old</div>
+                      <span class="px-2.5 py-0.5 rounded-full bg-paper text-canopy text-[11px] font-bold" data-i18n="s3_rafi_badge">14-Month Play Check Unlocked</span>
+                    </div>
+                    <p class="text-xs text-charcoal leading-relaxed" data-i18n="s3_rafi_desc">
+                      Baby Rafi arrived early (35 weeks, 2.2 kg) after a salty dry season. AMAYA carries his pregnancy story forward so his health worker and doctor give him gentle, timely support.
+                    </p>
+                  </div>
+                </div>
+
+                <!-- ========== STEP 4: 15-SECOND HOME PLAY CHECK (Simple Consumer Language + Privacy) ========== -->
+                <div id="step-4" class="step-panel hidden space-y-4">
+                  <div class="flex items-center justify-between">
+                    <div>
+                      <h3 class="text-lg font-bold text-canopy track-heading" data-i18n="s4_title">15-Second Home Play Check</h3>
+                      <p class="text-xs text-slate" data-i18n="s4_sub">Simple block-picking play at 14 months</p>
+                    </div>
+                    <span class="px-2.5 py-1 rounded-full bg-mint text-canopy text-[11px] font-bold" data-i18n="s4_badge">15 Seconds</span>
+                  </div>
+
+                  <!-- Simulated Phone Camera Frame with Animated Movement Dots -->
+                  <div id="s4-cam" class="relative rounded-[16px] bg-canopy overflow-hidden h-48 flex items-center justify-center">
+                    <div id="s4-laser" class="absolute top-0 left-0 right-0 h-0.5 bg-leaf scan-line"></div>
+                    <div id="s4-frame" class="absolute inset-3 border-2 border-dashed border-leaf rounded-[12px] pointer-events-none flex flex-col justify-between p-2">
+                      <div class="flex justify-between text-[10px] font-bold text-mint">
+                        <span id="s4-frame-label" data-i18n="s4_cam_top">BRIGHT ROOM • READY TO PLAY</span>
+                        <span data-i18n="s4_cam_priv">ON-DEVICE ONLY</span>
+                      </div>
+                      <div class="text-[11px] bg-canopy/85 text-paper px-3 py-1 rounded-full self-center" data-i18n="s4_cam_prompt">
+                        “Let Rafi pick up the small block for 15 seconds”
+                      </div>
+                    </div>
+
+                    <svg viewBox="0 0 220 130" class="w-52 h-32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <ellipse cx="110" cy="112" rx="70" ry="10" fill="#134d31"/>
+                      <circle cx="95" cy="40" r="13" fill="#1b5e3d" stroke="#d2f2e3" stroke-width="1.5"/>
+                      <path d="M83 56 C83 53 107 53 107 56 L110 98 L80 98 Z" fill="#1b5e3d" stroke="#d2f2e3" stroke-width="1.5"/>
+                      <path d="M105 63 L132 73 L152 88" stroke="#d2f2e3" stroke-width="5" stroke-linecap="round"/>
+                      <path d="M84 63 L72 86" stroke="#d2f2e3" stroke-width="5" stroke-linecap="round"/>
+                      <rect x="159" y="95" width="10" height="10" rx="2" fill="#faf7e8"/>
+                      <g stroke="#1dbf73" stroke-width="1.8">
+                        <line x1="95" y1="40" x2="95" y2="56"/>
+                        <line x1="84" y1="63" x2="105" y2="63"/>
+                        <line x1="105" y1="63" x2="132" y2="73"/>
+                        <line x1="132" y1="73" x2="152" y2="88"/>
+                        <line x1="84" y1="63" x2="72" y2="86"/>
+                      </g>
+                      <g fill="#1dbf73">
+                        <circle cx="95" cy="40" r="3.5" class="kp-dot"/>
+                        <circle cx="84" cy="63" r="3.5" class="kp-dot"/>
+                        <circle cx="105" cy="63" r="3.5" class="kp-dot"/>
+                        <circle cx="132" cy="73" r="3.5" class="kp-dot"/>
+                        <circle cx="152" cy="88" r="4.5" class="kp-dot"/>
+                        <circle cx="72" cy="86" r="3.5" class="kp-dot"/>
+                      </g>
+                    </svg>
+                  </div>
+
+                  <!-- Two Test Buttons -->
+                  <div class="grid grid-cols-2 gap-2.5">
+                    <button onclick="testPlayCheck('cry')" class="py-2.5 px-3 rounded-[40px] bg-cream text-canopy border border-canopy/20 text-xs font-semibold hover:bg-peach transition-colors" data-i18n="s4_btn_cry">
+                      Baby Crying / Dim Room
+                    </button>
+                    <button onclick="testPlayCheck('practice')" class="py-2.5 px-3 rounded-[40px] bg-peach text-canopy border border-canopy/20 text-xs font-semibold hover:bg-cream transition-colors" data-i18n="s4_btn_practice">
+                      Check Again After 4 Days
+                    </button>
+                  </div>
+
+                  <!-- Warm Mother-Friendly Result Box -->
+                  <div id="s4-result" class="bg-sage rounded-[16px] p-3.5 text-xs space-y-1">
+                    <div id="s4-res-title" class="font-bold text-canopy" data-i18n="s4_res_init_h">Play Check Ready</div>
+                    <p id="s4-res-desc" class="text-graphite leading-relaxed" data-i18n="s4_res_init_p">
+                      Tap either button above to see how AMAYA prevents false alarms and prepares a friendly health-worker note when needed.
+                    </p>
+                  </div>
+
+                  <!-- Mandatory On-Device Privacy Badge -->
+                  <div class="bg-skywash rounded-full px-4 py-2 text-center text-[11px] font-semibold text-deepteal" data-i18n="s4_priv_bar">
+                    Private on your phone — video never leaves your device
+                  </div>
+                </div>
+
+                <!-- ========== STEP 5: DOCTOR & CLINIC 1-PAGE SUMMARY (Medical Terms Reserved Here Only) ========== -->
+                <div id="step-5" class="step-panel hidden space-y-4">
+                  <!-- Mother vs Doctor View Switch -->
+                  <div class="grid grid-cols-2 gap-2 bg-cloud p-1 rounded-[40px]">
+                    <button id="s5-btn-mother" onclick="setBriefView('mother')" class="py-1.5 px-3 rounded-[40px] text-xs font-semibold text-graphite transition-colors" data-i18n="s5_tab_mother">
+                      Mother's Note
+                    </button>
+                    <button id="s5-btn-doc" onclick="setBriefView('clinician')" class="py-1.5 px-3 rounded-[40px] text-xs font-semibold bg-canopy text-paper transition-colors" data-i18n="s5_tab_doc">
+                      Doctor &amp; Clinic View
+                    </button>
+                  </div>
+
+                  <!-- Mandatory Clinical Screening Banner -->
+                  <div class="bg-cream rounded-[12px] px-3 py-2 text-center text-[11px] font-bold uppercase tracking-wide text-canopy" data-i18n="s5_banner">
+                    Screening Support Only — Not a Medical Diagnosis
+                  </div>
+
+                  <!-- Printable 1-Page Clinical Sheet -->
+                  <div class="bg-paper border border-frost rounded-[16px] p-4 space-y-3">
+                    <div class="flex items-start justify-between border-b border-frost pb-2.5">
+                      <div>
+                        <div class="text-[11px] font-bold uppercase text-leaf" data-i18n="s5_sheet_tag">AMAYA 1-Page Clinical Summary</div>
+                        <div class="text-base font-bold text-canopy" data-i18n="s5_patient">Baby Rafi • 14 Months</div>
+                        <div class="text-xs text-slate" data-i18n="s5_meta">Koyra, Khulna • ID: AMY-KOY-0412</div>
+                      </div>
+                      <span class="px-2.5 py-1 rounded-full bg-peach text-canopy text-[11px] font-bold" data-i18n="s5_priority">PRIORITY REVIEW</span>
+                    </div>
+
+                    <!-- Doctor View Content (Medical Terminology Reserved Here) -->
+                    <div id="s5-body-clinician" class="space-y-2.5 text-xs">
+                      <div class="grid grid-cols-2 gap-2">
+                        <div class="bg-peach rounded-[12px] p-2.5">
+                          <span class="text-graphite block text-[10px]" data-i18n="s5_c1_lbl">Gestational Sodium Load</span>
+                          <strong class="text-canopy" data-i18n="s5_c1_val">840 mg/L (4.2x WHO 200 mg/L limit)</strong>
+                        </div>
+                        <div class="bg-skywash rounded-[12px] p-2.5">
+                          <span class="text-graphite block text-[10px]" data-i18n="s5_c2_lbl">Perinatal &amp; Birth Outcome</span>
+                          <strong class="text-deepteal" data-i18n="s5_c2_val">Preeclampsia Risk Flag • Preterm 35w+2d • LBW 2.2 kg</strong>
+                        </div>
+                      </div>
+                      <div class="bg-sage rounded-[12px] p-2.5 space-y-1">
+                        <strong class="text-canopy block" data-i18n="s5_c3_h">14-Month Fine-Motor Pincer Grasp Re-Test Verified:</strong>
+                        <span class="text-graphite block" data-i18n="s5_c3_p">Persistent asymmetric pincer grasp across Day 1 &amp; Day 4 re-test. Suggested referral: Community Health Worker / Shishu Bikash Kendra.</span>
+                      </div>
+                    </div>
+
+                    <!-- Mother's Friendly Note -->
+                    <div id="s5-body-mother" class="hidden space-y-2 text-xs text-graphite">
+                      <div class="bg-mint rounded-[12px] p-3 text-canopy font-medium leading-relaxed" data-i18n="s5_mother_note">
+                        Rafi did great during his play check! Your local health worker will visit this week to show simple hand games and connect you with the child specialist at Shishu Bikash Kendra.
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- 1-Click Referral & Print Buttons -->
+                  <div class="space-y-2">
+                    <button id="btn-confirm-sbk" onclick="confirmReferral()" class="w-full py-3 px-4 rounded-[40px] bg-coral text-paper text-xs sm:text-sm font-semibold hover:opacity-90 transition-opacity" data-i18n="s5_cta">
+                      Send to Health Worker / Shishu Bikash Kendra
+                    </button>
+                    <button onclick="showToast(i18n[currentLang].toast_print)" class="w-full py-2.5 px-4 rounded-[40px] border border-ink bg-paper text-ink text-xs font-semibold hover:bg-cloud transition-colors" data-i18n="s5_print">
+                      Print / Save 1-Page Summary
+                    </button>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+          </div>
+
+          <!-- RIGHT: Contextual Family Companion & Safety Promises (5 cols) -->
+          <div class="lg:col-span-5 space-y-5">
+            <!-- Card 1: Plain-Language Step Guide -->
+            <div class="bg-sage rounded-[24px] p-6 space-y-2.5">
+              <div class="flex items-center justify-between">
+                <span id="side-badge" class="px-3 py-1 rounded-full bg-paper text-canopy text-xs font-semibold">Family Guidance</span>
+                <span id="side-step-num" class="text-xs font-bold text-leaf">Step 1 / 5</span>
+              </div>
+              <h4 id="side-title" class="text-xl font-bold text-canopy track-heading">Checking Water Without Any Sensors</h4>
+              <p id="side-desc" class="text-sm text-graphite leading-relaxed">
+                Amina does not need a lab test or water meter. AMAYA combines her village location, dry-season weather, and water taste to spot high salt early.
+              </p>
+            </div>
+
+            <!-- Card 2: Built-In Family Safety Promises -->
+            <div class="bg-lilac rounded-[24px] p-6 space-y-3">
+              <div class="flex items-center justify-between">
+                <span class="px-3 py-1 rounded-full bg-paper text-indigo text-xs font-semibold" data-i18n="promise_pill">Family Safety Promises</span>
+                <span class="text-xs font-bold text-indigo" data-i18n="promise_tag">Always Active</span>
+              </div>
+              <ul class="space-y-2 text-sm text-aubergine font-medium">
+                <li class="flex items-center gap-2"><span class="text-leaf font-bold">✓</span> <span data-i18n="prom_1">Clear voice and picture guidance in English &amp; বাংলা</span></li>
+                <li class="flex items-center gap-2"><span class="text-leaf font-bold">✓</span> <span data-i18n="prom_2">Private on your phone — video never leaves your device</span></li>
+                <li class="flex items-center gap-2"><span class="text-leaf font-bold">✓</span> <span data-i18n="prom_3">Checks twice over 4 days to avoid false alarms</span></li>
+                <li class="flex items-center gap-2"><span class="text-leaf font-bold">✓</span> <span data-i18n="prom_4">Real health workers &amp; doctors make every medical decision</span></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- =========================================================
+             COLLAPSIBLE CLINICIAN & SYSTEM SAFETY VIEW (3 Flat Pastel Cards)
+        ========================================================== -->
+        <div class="bg-lavender rounded-[24px] p-6 sm:p-8 space-y-4">
+          <button onclick="toggleTechDrawer()" class="w-full flex flex-wrap items-center justify-between gap-4 text-left focus:outline-none">
+            <div class="space-y-1">
+              <span class="inline-block px-3 py-1 rounded-full bg-paper text-indigo text-xs font-semibold" data-i18n="tech_toggle_pill">Clinician &amp; System Safety View</span>
+              <h3 class="text-lg sm:text-xl font-bold text-canopy track-heading" data-i18n="tech_heading">
+                How AMAYA verifies math, enforces medical boundaries, and links community care
+              </h3>
+            </div>
+            <span id="tech-toggle-icon" class="px-4 py-2 rounded-[40px] bg-paper text-canopy text-xs font-semibold border border-canopy/20" data-i18n="tech_show">
+              Show Details +
+            </span>
+          </button>
+
+          <div id="tech-drawer" class="hidden pt-4 border-t border-indigo/15 grid md:grid-cols-3 gap-5">
+            <!-- Pastel Card 1: Verification Check -->
+            <div class="bg-mint rounded-[24px] p-6 space-y-2">
+              <span class="inline-block px-3 py-1 rounded-full bg-paper text-canopy text-xs font-bold" data-i18n="tech_c1_tag">1. Verification Check</span>
+              <h4 class="text-lg font-bold text-canopy" data-i18n="tech_c1_h">Deterministic Formulas &amp; 2-Check Proof</h4>
+              <p class="text-xs sm:text-sm text-graphite leading-relaxed" data-i18n="tech_c1_p">
+                All water sodium budgets follow verified WHO 200 mg/L and 2,000 mg/day rules. Play checks auto-pause during crying or low light and require a 4-day re-test before flagging.
+              </p>
+            </div>
+
+            <!-- Pastel Card 2: Safety Boundary -->
+            <div class="bg-peach rounded-[24px] p-6 space-y-2">
+              <span class="inline-block px-3 py-1 rounded-full bg-paper text-canopy text-xs font-bold" data-i18n="tech_c2_tag">2. Safety Boundary</span>
+              <h4 class="text-lg font-bold text-canopy" data-i18n="tech_c2_h">Non-Diagnostic Guardrails &amp; Local Privacy</h4>
+              <p class="text-xs sm:text-sm text-graphite leading-relaxed" data-i18n="tech_c2_p">
+                Strictly blocks automated diagnosis or prescription advice, mandates human clinician review on red flags, and keeps raw infant video strictly on the family's device.
+              </p>
+            </div>
+
+            <!-- Pastel Card 3: Community Care Link -->
+            <div class="bg-skywash rounded-[24px] p-6 space-y-2">
+              <span class="inline-block px-3 py-1 rounded-full bg-paper text-deepteal text-xs font-bold" data-i18n="tech_c3_tag">3. Community Care Link</span>
+              <h4 class="text-lg font-bold text-deepteal" data-i18n="tech_c3_h">Structured Handoffs to Clinics &amp; Water Points</h4>
+              <p class="text-xs sm:text-sm text-graphite leading-relaxed" data-i18n="tech_c3_p">
+                Routes privacy-preserving water alerts to local community water points and sends 1-page referral summaries to Community Health Workers and Shishu Bikash Kendras.
+              </p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================================================
+       6. CANOPY GREEN FOOTER (#0a3922)
+  ========================================================== -->
+  <footer class="bg-canopy text-paper py-14">
+    <div class="max-w-[1280px] mx-auto px-5 sm:px-8 lg:px-12 flex flex-col md:flex-row items-start md:items-center justify-between gap-8">
+      <div class="space-y-2.5 max-w-lg">
+        <div class="text-lg font-bold">আমায়া <span class="text-leaf">|</span> AMAYA</div>
+        <p class="text-sm text-mint leading-relaxed" data-i18n="footer_desc">
+          Protecting mothers and children from invisible water salinity from pregnancy through age 3 across coastal river deltas.
+        </p>
+        <div class="text-xs text-mint/80 font-medium" data-i18n="footer_privacy">
+          Privacy Promise: Zero sensors required • Video never leaves your phone • Always guided by real health workers.
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-4 text-sm">
+        <a href="#crisis" class="text-mint hover:text-paper transition-colors" data-i18n="nav_crisis">The Crisis</a>
+        <a href="#toolkit" class="text-mint hover:text-paper transition-colors" data-i18n="nav_toolkit">Care Toolkit</a>
+        <a href="#walkthrough" class="text-mint hover:text-paper transition-colors" data-i18n="nav_journey">Guided Journey</a>
+        <button onclick="setLanguage(currentLang === 'en' ? 'bn' : 'en')" class="px-4 py-2 rounded-[40px] border border-paper text-paper text-xs font-semibold hover:bg-paper/10 transition-colors">
+          EN / বাংলা
+        </button>
+        <a href="#top" class="px-4 py-2 rounded-[40px] bg-cream text-canopy text-xs font-semibold hover:opacity-90 transition-opacity" data-i18n="footer_top">
+          Back to Top ↑
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =========================================================
+       VANILLA JAVASCRIPT (Synchronized EN / বাংলা & 5-Step Journey)
+  ========================================================== -->
+  <script>
+    let currentStep = 1;
+    let currentLang = 'en';
+    let currentToolkitIdx = 0;
+    let isScarceMode = true;
+    let handoverDone = false;
+    let playCheckMode = 'init'; // 'init' | 'cry' | 'practice'
+    let briefViewMode = 'clinician'; // 'clinician' | 'mother'
+    let techOpen = false;
+    let autoPlayTimer = null;
+
+    // ---------------------------------------------------------
+    // SYNCHRONIZED EN / বাংলা DICTIONARY
+    // ---------------------------------------------------------
+    const i18n = {
+      en: {
+        nav_sub: 'Healthy Starts for Coastal Families',
+        nav_crisis: 'The Crisis',
+        nav_toolkit: 'Care Toolkit',
+        nav_journey: 'Guided Journey',
+        nav_cta: 'Try Care Demo',
+
+        hero_pill: 'COASTAL MATERNAL & CHILD CARE',
+        hero_title: 'Protecting every child from <span class="text-leaf">invisible water salt</span>, from womb to age 3',
+        hero_body: 'Salty coastal wells quietly raise pregnancy blood pressure and cause early, low-weight births. AMAYA gives mothers simple daily water, food, and early-play guidance on any mobile phone—no sensors required.',
+        hero_cta_primary: 'Start 60-Second Guided Journey',
+        hero_cta_secondary: 'See How It Works',
+        hero_sdg_label: 'Advancing UN SDGs:',
+        hero_sdg_3: 'SDG 3 • Good Health',
+        hero_sdg_6: 'SDG 6 • Clean Water',
+        hero_sdg_13: 'SDG 13 • Climate Action',
+        hero_sdg_10: 'SDG 10 • Reduced Inequalities',
+        hero_card_tag: 'Koyra Coastal Care Circle',
+        hero_card_title: 'Amina & Community Health Worker',
+        hero_card_sub: 'Connected from week 28 of pregnancy through age 3',
+        hero_phone_title: 'AMAYA Care • Koyra',
+        hero_phone_sub: 'Active • Works on Any Phone',
+        hero_phone_tag: 'Womb → Age 3',
+        hero_chat_in: "Good morning, Amina! Your tube-well water is extra salty this week. Drink 3 liters of stored rainwater today and eat a banana with lunch to protect you and Baby Rafi.",
+        hero_chat_sender: 'Amina (Mother)',
+        hero_chat_out: "Thank you! I drank rainwater today and finished Rafi's 15-second play check ✓",
+        hero_chat_footer: '100% Private • Simple Daily Guidance • Local Doctor Support',
+
+        prob_pill: 'The Hidden Coastal Crisis',
+        prob_title: 'Why salty drinking water hurts mothers and growing babies',
+        prob_sub: 'Across coastal river deltas, rising seawater seeps into family wells and ponds—turning everyday drinking water into an invisible danger during pregnancy and early childhood.',
+        stat1_tag: 'Delta Population at Risk',
+        stat1_num: '20–35M',
+        stat1_desc: "Coastal people exposed to saltwater intrusion across Bangladesh's southwest delta alone.",
+        stat2_tag: 'Dry-Season Well Salt',
+        stat2_num: '600–1,000+',
+        stat2_desc: 'Milligrams of sodium per liter in coastal wells—3x to 5x higher than the 200 mg/L safe drinking limit.',
+        stat3_tag: 'Maternal & Birth Impact',
+        stat3_num: '~4x Risk',
+        stat3_desc: 'Higher likelihood of dangerous pregnancy blood pressure, early birth, and low birth weight.',
+
+        p1_tag: 'During Pregnancy',
+        p1_title: 'High Pregnancy Blood Pressure',
+        p1_desc: "Drinking salty well water every day raises a pregnant mother's blood pressure up to 4 times higher—putting both mother and unborn baby in danger.",
+        p1_v_left: 'Coastal Well Salt Level',
+        p1_v_badge: 'Up to 4x–5x Safe Limit',
+        p1_v_note: 'Millions of coastal families drink this water every dry season without knowing.',
+        p2_tag: 'At Birth',
+        p2_title: 'Early Birth & Low Birth Weight',
+        p2_desc: 'High salt stress makes babies arrive weeks before their due date and at a low birth weight, leaving tiny newborns fragile in rural clinics.',
+        p2_v_left: 'Healthy Full-Term Birth',
+        p2_v_badge: '35 Weeks • 2.2 kg Risk',
+        p2_v_note: 'Babies born under 2.5 kg need gentle extra tracking during their first 3 years.',
+        p3_tag: 'Ages 0 to 3 Years',
+        p3_title: 'Early Movement & Speech Delays',
+        p3_desc: 'Early delays in hand movement, crawling, or talking often go unnoticed until school age—missing the best years when simple home play helps most.',
+        p3_chip1: 'Hand & Body Movement',
+        p3_chip2: 'Early Words & Hearing',
+        p3_chip3: 'Learning & Play',
+        p3_v_note: 'Catching a delay at 14 months makes recovery faster and easier for families.',
+        p4_tag: 'Broken Care Chain',
+        p4_title: 'The Womb-to-Toddler Care Gap',
+        p4_desc: 'Pregnancy checkups rarely ask about salty water, and baby clinics never see what happened before birth. AMAYA connects both in one caring record.',
+        p4_v_left: 'Pregnancy Care',
+        p4_v_mid: '── AMAYA Link ──',
+        p4_v_right: 'Baby Care (0–3y)',
+        p4_v_note: 'One continuous story shared safely with your local health worker and doctor.',
+
+        tk_pill: 'Care Toolkit',
+        tk_title: '<strong class="font-bold">Four</strong> simple tools for every coastal family',
+        tk_sub: 'Click any tool below to see how AMAYA supports mothers at home and connects families to local doctors when extra care is needed.',
+        tk_item_1: 'Sensor-Free Water Salt Check',
+        tk_item_2: 'Daily Water & Kitchen Plan',
+        tk_item_3: '15-Second Home Play Check',
+        tk_item_4: 'Doctor-Ready 1-Page Summary',
+        tk_tag_right: 'Simple & Hardware-Free',
+
+        demo_pill: 'Interactive Care Journey',
+        demo_title: '60-Second Guided Family Journey',
+        demo_sub: 'Follow <strong>Amina (28 weeks pregnant, Koyra, Khulna)</strong> and <strong>Baby Rafi (14 months old)</strong> step by step—no login needed.',
+        btn_autoplay: 'Auto-Play Story',
+        btn_stop: 'Pause Story',
+        btn_next: 'Next Step →',
+        btn_restart: 'Restart Journey ↻',
+        step_tab_1: '1. Water Salt Check',
+        step_tab_2: '2. Water & Kitchen Plan',
+        step_tab_3: '3. Birth Handover',
+        step_tab_4: '4. 15s Home Play Check',
+        step_tab_5: '5. Doctor Summary',
+
+        s1_title: 'Daily Water Salt Check',
+        s1_sub: 'Choose your village, water source, and taste—or tap the Voice Check-In button.',
+        s1_lbl_village: 'Your Village',
+        s1_opt_koyra: 'Koyra, Khulna (Dry Coastal Belt)',
+        s1_opt_shyam: 'Shyamnagar, Satkhira (High Salt Belt)',
+        s1_lbl_source: 'Water Source',
+        s1_src_shallow: 'Shallow Tube-Well',
+        s1_src_pond: 'Pond',
+        s1_src_rain: 'Rainwater Jar',
+        s1_lbl_taste: 'How Does It Taste?',
+        s1_tst_salty: 'Clearly Salty',
+        s1_tst_slight: 'Slightly Salty',
+        s1_tst_sweet: 'Sweet',
+        s1_voice_btn: 'Voice Check-In',
+        s1_voice_listening: 'Listening to Amina...',
+        s1_voice_done: 'Voice Check-In Complete ✓',
+        s1_voice_tag: "Amina's Voice Check-In:",
+        s1_voice_quote: '“I am calling from Koyra—our tube-well water tastes very salty today.”',
+        s1_res_label: "Today's Water Guidance",
+
+        s2_title: 'Daily Water & Kitchen Plan',
+        s2_sub: 'Switch between Freshwater Available and Dry-Season Water Scarcity.',
+        s2_btn_rain: 'Freshwater Available',
+        s2_btn_dry: 'Dry-Season Water Scarcity',
+        s2_meter_lbl: 'Daily Salt Balance',
+        s2_tip1_h: '1. Practical Daily Water Mixing',
+        s2_tip2_h: '2. Local Kitchen & Food Swaps',
+        s2_cta: 'Request Community Safe Water Point',
+        s2_cta_done: '✓ Community Safe Water Request Confirmed',
+
+        s3_title: 'Safe Birth & Baby Handover',
+        s3_sub: "Carry Amina's pregnancy water history smoothly into Baby Rafi's child profile.",
+        s3_preg_tag: 'Pregnancy Care Record',
+        s3_preg_badge: 'High-Salt Dry Season',
+        s3_preg_name: 'Amina (28 Weeks) • Koyra, Khulna',
+        s3_preg_desc: 'Exposed to salty tube-well water during pregnancy and followed daily rainwater & local food guidance.',
+        s3_cta: 'Advance Timeline: Birth → Month 14',
+        s3_cta_done: '✓ Baby Rafi Linked — Continue to Play Check →',
+        s3_rafi_title: '✓ Baby Rafi • 14 Months Old',
+        s3_rafi_badge: '14-Month Play Check Unlocked',
+        s3_rafi_desc: 'Baby Rafi arrived early (35 weeks, 2.2 kg) after a salty dry season. AMAYA carries his pregnancy story forward so his health worker and doctor give him gentle, timely support.',
+
+        s4_title: '15-Second Home Play Check',
+        s4_sub: 'Simple block-picking play at 14 months',
+        s4_badge: '15 Seconds',
+        s4_cam_top: 'BRIGHT ROOM • READY TO PLAY',
+        s4_cam_priv: 'ON-DEVICE ONLY',
+        s4_cam_prompt: '“Let Rafi pick up the small block for 15 seconds”',
+        s4_btn_cry: 'Baby Crying / Dim Room',
+        s4_btn_practice: 'Check Again After 4 Days',
+        s4_res_init_h: 'Play Check Ready',
+        s4_res_init_p: 'Tap either button above to see how AMAYA prevents false alarms and prepares a friendly health-worker note when needed.',
+        s4_priv_bar: 'Private on your phone — video never leaves your device',
+
+        s5_tab_mother: "Mother's Note",
+        s5_tab_doc: 'Doctor & Clinic View',
+        s5_banner: 'Screening Support Only — Not a Medical Diagnosis',
+        s5_sheet_tag: 'AMAYA 1-Page Clinical Summary',
+        s5_patient: 'Baby Rafi • 14 Months',
+        s5_meta: 'Koyra, Khulna • ID: AMY-KOY-0412',
+        s5_priority: 'PRIORITY REVIEW',
+        s5_c1_lbl: 'Gestational Sodium Load',
+        s5_c1_val: '840 mg/L (4.2x WHO 200 mg/L limit)',
+        s5_c2_lbl: 'Perinatal & Birth Outcome',
+        s5_c2_val: 'Preeclampsia Risk Flag • Preterm 35w+2d • LBW 2.2 kg',
+        s5_c3_h: '14-Month Fine-Motor Pincer Grasp Re-Test Verified:',
+        s5_c3_p: 'Persistent asymmetric pincer grasp across Day 1 & Day 4 re-test. Suggested referral: Community Health Worker / Shishu Bikash Kendra.',
+        s5_mother_note: 'Rafi did great during his play check! Your local health worker will visit this week to show simple hand games and connect you with the child specialist at Shishu Bikash Kendra.',
+        s5_cta: 'Send to Health Worker / Shishu Bikash Kendra',
+        s5_cta_done: '✓ Sent to Health Worker & Shishu Bikash Kendra',
+        s5_print: 'Print / Save 1-Page Summary',
+
+        promise_pill: 'Family Safety Promises',
+        promise_tag: 'Always Active',
+        prom_1: 'Clear voice and picture guidance in English & বাংলা',
+        prom_2: 'Private on your phone — video never leaves your device',
+        prom_3: 'Checks twice over 4 days to avoid false alarms',
+        prom_4: 'Real health workers & doctors make every medical decision',
+
+        tech_toggle_pill: 'Clinician & System Safety View',
+        tech_heading: 'How AMAYA verifies math, enforces medical boundaries, and links community care',
+        tech_show: 'Show Details +',
+        tech_hide: 'Hide Details −',
+        tech_c1_tag: '1. Verification Check',
+        tech_c1_h: 'Deterministic Formulas & 2-Check Proof',
+        tech_c1_p: 'All water sodium budgets follow verified WHO 200 mg/L and 2,000 mg/day rules. Play checks auto-pause during crying or low light and require a 4-day re-test before flagging.',
+        tech_c2_tag: '2. Safety Boundary',
+        tech_c2_h: 'Non-Diagnostic Guardrails & Local Privacy',
+        tech_c2_p: "Strictly blocks automated diagnosis or prescription advice, mandates human clinician review on red flags, and keeps raw infant video strictly on the family's device.",
+        tech_c3_tag: '3. Community Care Link',
+        tech_c3_h: 'Structured Handoffs to Clinics & Water Points',
+        tech_c3_p: 'Routes privacy-preserving water alerts to local community water points and sends 1-page referral summaries to Community Health Workers and Shishu Bikash Kendras.',
+
+        footer_desc: 'Protecting mothers and children from invisible water salinity from pregnancy through age 3 across coastal river deltas.',
+        footer_privacy: 'Privacy Promise: Zero sensors required • Video never leaves your phone • Always guided by real health workers.',
+        footer_top: 'Back to Top ↑',
+
+        toast_voice: 'Voice check-in complete: Water salt guidance updated.',
+        toast_water: 'Community safe water point request confirmed for Koyra.',
+        toast_handover: 'Pregnancy history safely linked to Baby Rafi (14 months old).',
+        toast_cry: 'Gentle comfort pause: Baby is crying or room is too dim.',
+        toast_practice: '4-day re-test verified: Friendly health-worker note prepared.',
+        toast_ref: '1-page summary sent to Health Worker & Shishu Bikash Kendra.',
+        toast_print: '1-Page Clinic Summary ready to print or save.',
+      },
+
+      bn: {
+        nav_sub: 'উপকূলীয় পরিবারের সুস্থ সূচনা',
+        nav_crisis: 'সংকটটি কী',
+        nav_toolkit: 'সেবা টুলকিট',
+        nav_journey: 'গাইডেড যাত্রা',
+        nav_cta: 'ডেমো দেখুন',
+
+        hero_pill: 'উপকূলীয় মা ও শিশুর সুরক্ষা',
+        hero_title: 'গর্ভ থেকে ৩ বছর—<span class="text-leaf">অদৃশ্য পানির লবণ</span> থেকে প্রতিটি শিশুর সুরক্ষা',
+        hero_body: 'উপকূলীয় নলকূপের লবণাক্ত পানি গর্ভবতী মায়ের রক্তচাপ বাড়ায় এবং সময়ের আগে কম ওজনের শিশুর জন্ম ঘটায়। আমায়া যেকোনো সাধারণ মোবাইলেই দৈনিক পানি, খাবার ও খেলার সহজ পরামর্শ দেয়—কোনো সেন্সর ছাড়াই।',
+        hero_cta_primary: '৬০ সেকেন্ডের গাইডেড যাত্রা শুরু করুন',
+        hero_cta_secondary: 'কীভাবে কাজ করে দেখুন',
+        hero_sdg_label: 'জাতিসংঘ SDG লক্ষ্য:',
+        hero_sdg_3: 'SDG 3 • সুস্বাস্থ্য',
+        hero_sdg_6: 'SDG 6 • নিরাপদ পানি',
+        hero_sdg_13: 'SDG 13 • জলবায়ু কার্যক্রম',
+        hero_sdg_10: 'SDG 10 • বৈষম্য হ্রাস',
+        hero_card_tag: 'কয়রা উপকূলীয় কেয়ার সার্কেল',
+        hero_card_title: 'আমিনা ও কমিউনিটি স্বাস্থ্যকর্মী',
+        hero_card_sub: 'গর্ভের ২৮ সপ্তাহ থেকে শিশুর ৩ বছর বয়স পর্যন্ত যুক্ত',
+        hero_phone_title: 'আমায়া কেয়ার • কয়রা',
+        hero_phone_sub: 'চালু আছে • যেকোনো ফোনে চলে',
+        hero_phone_tag: 'গর্ভ → ৩ বছর',
+        hero_chat_in: 'শুভ সকাল আমিনা! এই সপ্তাহে আপনার টিউবওয়েলের পানি বেশি লবণাক্ত। আজ ৩ লিটার সংরক্ষিত বৃষ্টির পানি পান করুন এবং দুপুরের খাবারের সাথে একটি কলা খান।',
+        hero_chat_sender: 'আমিনা (মা)',
+        hero_chat_out: 'ধন্যবাদ! আজ বৃষ্টির পানি খেয়েছি এবং রাফির ১৫ সেকেন্ডের খেলার চেক শেষ করেছি ✓',
+        hero_chat_footer: '১০০% গোপনীয় • সহজ দৈনন্দিন পরামর্শ • স্থানীয় ডাক্তারের সহায়তা',
+
+        prob_pill: 'লুকানো উপকূলীয় সংকট',
+        prob_title: 'লবণাক্ত খাবার পানি যেভাবে মা ও বাড়ন্ত শিশুর ক্ষতি করে',
+        prob_sub: 'উপকূলীয় নদী বদ্বীপে সমুদ্রের লোনা পানি নলকূপ ও পুকুরে ঢুকে প্রতিদিনের খাবার পানিকে গর্ভবতী মা ও ছোট শিশুর জন্য অদৃশ্য বিপদে পরিণত করছে।',
+        stat1_tag: 'ঝুঁকিতে থাকা উপকূলীয় জনগোষ্ঠী',
+        stat1_num: '২–৩.৫ কোটি',
+        stat1_desc: 'শুধু বাংলাদেশের দক্ষিণ-পশ্চিম উপকূলেই লবণাক্ত পানির ঝুঁকিতে থাকা মানুষ।',
+        stat2_tag: 'শুকনো মৌসুমে নলকূপের লবণ',
+        stat2_num: '৬০০–১,০০০+',
+        stat2_desc: 'প্রতি লিটার পানিতে মিলিগ্রাম সোডিয়াম—যা ২০০ mg/L নিরাপদ সীমার ৩ থেকে ৫ গুণ বেশি।',
+        stat3_tag: 'গর্ভ ও জন্মের ওপর প্রভাব',
+        stat3_num: '~৪ গুণ ঝুঁকি',
+        stat3_desc: 'গর্ভাবস্থায় উচ্চ রক্তচাপ, সময়ের আগে জন্ম এবং কম ওজনের শিশুর ঝুঁকি।',
+
+        p1_tag: 'গর্ভাবস্থায়',
+        p1_title: 'গর্ভাবস্থায় উচ্চ রক্তচাপ',
+        p1_desc: 'প্রতিদিন লবণাক্ত পানি পান করলে গর্ভবতী মায়ের রক্তচাপ ৪ গুণ পর্যন্ত বেড়ে যেতে পারে—যা মা ও অনাগত শিশুর জন্য বিপজ্জনক।',
+        p1_v_left: 'উপকূলীয় পানিতে লবণের মাত্রা',
+        p1_v_badge: 'নিরাপদ সীমার ৪–৫ গুণ',
+        p1_v_note: 'শুকনো মৌসুমে লাখো উপকূলীয় পরিবার অজান্তেই এই পানি পান করে।',
+        p2_tag: 'জন্মের সময়',
+        p2_title: 'সময়ের আগে ও কম ওজনে জন্ম',
+        p2_desc: 'অতিরিক্ত লবণের চাপে নির্ধারিত সময়ের আগেই কম ওজনের শিশু জন্মায়, ফলে গ্রামীণ ক্লিনিকে নবজাতকের যত্ন কঠিন হয়ে পড়ে।',
+        p2_v_left: 'পূর্ণ মেয়াদে সুস্থ জন্ম',
+        p2_v_badge: '৩৫ সপ্তাহ • ২.২ কেজি ঝুঁকি',
+        p2_v_note: '২.৫ কেজির কম ওজনের শিশুদের প্রথম ৩ বছর বাড়তি যত্ন প্রয়োজন।',
+        p3_tag: '০ থেকে ৩ বছর বয়স',
+        p3_title: 'নড়াচড়া ও কথা শেখায় দেরি',
+        p3_desc: 'হাত নাড়ানো, হামাগুড়ি বা কথা বলার দেরি অনেক সময় স্কুলের আগে ধরা পড়ে না—ফলে বাড়িতে সহজ খেলার মাধ্যমে উন্নতির সেরা সময় হারিয়ে যায়।',
+        p3_chip1: 'হাত ও শরীরের নড়াচড়া',
+        p3_chip2: 'কথা বলা ও শোনা',
+        p3_chip3: 'শেখা ও খেলাধুলা',
+        p3_v_note: '১৪ মাস বয়সেই সামান্য দেরি ধরা পড়লে শিশুর সুস্থ বিকাশ অনেক সহজ হয়।',
+        p4_tag: 'বিচ্ছিন্ন চিকিৎসা ব্যবস্থা',
+        p4_title: 'গর্ভ থেকে শৈশব পর্যন্ত তথ্যের শূন্যতা',
+        p4_desc: 'গর্ভকালীন চেকআপে পানির লবণের কথা জিজ্ঞেস করা হয় না, আবার শিশু ক্লিনিক জন্মের আগের তথ্য জানে না। আমায়া দুটিকে এক সুতোয় যুক্ত করে।',
+        p4_v_left: 'গর্ভকালীন যত্ন',
+        p4_v_mid: '── আমায়া সংযোগ ──',
+        p4_v_right: 'শিশু যত্ন (০–৩ বছর)',
+        p4_v_note: 'একটি অবিচ্ছিন্ন তথ্যভাণ্ডার যা আপনার স্বাস্থ্যকর্মী ও ডাক্তারকে সাহায্য করে।',
+
+        tk_pill: 'সেবা টুলকিট',
+        tk_title: '<strong class="font-bold">চারটি</strong> সহজ সুবিধা প্রতিটি উপকূলীয় পরিবারের জন্য',
+        tk_sub: 'নিচের যেকোনো ধাপে ক্লিক করে দেখুন আমায়া কীভাবে বাড়িতে মায়েদের সাহায্য করে এবং প্রয়োজনে ডাক্তারের সাথে যুক্ত করে।',
+        tk_item_1: 'সেন্সর ছাড়াই পানির লবণ পরীক্ষা',
+        tk_item_2: 'দৈনিক পানি ও রান্নাঘরের পরিকল্পনা',
+        tk_item_3: '১৫ সেকেন্ডের ঘরোয়া খেলার চেক',
+        tk_item_4: 'ডাক্তারের জন্য ১-পৃষ্ঠার সারসংক্ষেপ',
+        tk_tag_right: 'সহজ ও যন্ত্রবিহীন',
+
+        demo_pill: 'ইন্টারেক্টিভ কেয়ার যাত্রা',
+        demo_title: '৬০ সেকেন্ডের গাইডেড পারিবারিক যাত্রা',
+        demo_sub: '<strong>আমিনা (২৮ সপ্তাহের গর্ভবতী, কয়রা, খুলনা)</strong> এবং <strong>শিশু রাফি (১৪ মাস বয়স)</strong>-এর ধাপগুলো অনুসরণ করুন—কোনো লগইন লাগবে না।',
+        btn_autoplay: 'স্বয়ংক্রিয়ভাবে চালান',
+        btn_stop: 'বিরতি দিন',
+        btn_next: 'পরবর্তী ধাপ →',
+        btn_restart: 'আবার শুরু করুন ↻',
+        step_tab_1: '১. পানির লবণ পরীক্ষা',
+        step_tab_2: '২. পানি ও রান্নার পরিকল্পনা',
+        step_tab_3: '৩. জন্ম পরবর্তী সংযোগ',
+        step_tab_4: '৪. ১৫ সেকেন্ডের খেলার চেক',
+        step_tab_5: '৫. ডাক্তারের সারসংক্ষেপ',
+
+        s1_title: 'দৈনিক পানির লবণ পরীক্ষা',
+        s1_sub: 'আপনার গ্রাম, পানির উৎস ও স্বাদ বাছাই করুন—অথবা ভয়েস চেক-ইন চাপুন।',
+        s1_lbl_village: 'আপনার গ্রাম',
+        s1_opt_koyra: 'কয়রা, খুলনা (শুষ্ক উপকূলীয় এলাকা)',
+        s1_opt_shyam: 'শ্যামনগর, সাতক্ষীরা (অধিক লবণাক্ত এলাকা)',
+        s1_lbl_source: 'পানির উৎস',
+        s1_src_shallow: 'অগভীর টিউবওয়েল',
+        s1_src_pond: 'পুকুর',
+        s1_src_rain: 'বৃষ্টির পানির কলস/ট্যাংক',
+        s1_lbl_taste: 'পানির স্বাদ কেমন?',
+        s1_tst_salty: 'স্পষ্ট নোনতা',
+        s1_tst_slight: 'হালকা নোনতা',
+        s1_tst_sweet: 'মিষ্টি',
+        s1_voice_btn: 'ভয়েস চেক-ইন',
+        s1_voice_listening: 'আমিনার কথা শোনা হচ্ছে...',
+        s1_voice_done: 'ভয়েস চেক-ইন সম্পন্ন ✓',
+        s1_voice_tag: 'আমিনার ভয়েস চেক-ইন:',
+        s1_voice_quote: '“আমি কয়রা থেকে বলছি—আজ আমাদের টিউবওয়েলের পানি অনেক নোনতা লাগছে।”',
+        s1_res_label: 'আজকের পানি পরামর্শ',
+
+        s2_title: 'দৈনিক পানি ও রান্নাঘরের পরিকল্পনা',
+        s2_sub: 'মিঠা পানি থাকা বা শুকনো মৌসুমের পানি সংকট বাছাই করে দেখুন।',
+        s2_btn_rain: 'মিঠা পানি আছে',
+        s2_btn_dry: 'শুকনো মৌসুমের পানি সংকট',
+        s2_meter_lbl: 'দৈনিক লবণের ভারসাম্য',
+        s2_tip1_h: '১. প্রতিদিনের পানি ব্যবহারের নিয়ম',
+        s2_tip2_h: '২. রান্নাঘর ও স্থানীয় খাবারের পরিবর্তন',
+        s2_cta: 'কমিউনিটি নিরাপদ পানি পয়েন্টে অনুরোধ পাঠান',
+        s2_cta_done: '✓ কমিউনিটি নিরাপদ পানি পয়েন্টে অনুরোধ নিশ্চিত হয়েছে',
+
+        s3_title: 'নিরাপদ জন্ম ও শিশুর তথ্য সংযোগ',
+        s3_sub: 'আমিনার গর্ভকালীন পানির ইতিহাস নিরাপদে শিশু রাফির প্রোফাইলে যুক্ত করুন।',
+        s3_preg_tag: 'গর্ভকালীন যত্নের তথ্য',
+        s3_preg_badge: 'অধিক লবণাক্ত শুকনো মৌসুম',
+        s3_preg_name: 'আমিনা (২৮ সপ্তাহ) • কয়রা, খুলনা',
+        s3_preg_desc: 'গর্ভাবস্থায় লবণাক্ত নলকূপের পানি পান করেছিলেন এবং নিয়মিত বৃষ্টির পানি ও স্থানীয় খাবারের পরামর্শ মেনে চলেছেন।',
+        s3_cta: 'সময় এগিয়ে নিন: জন্ম → ১৪ মাস বয়স',
+        s3_cta_done: '✓ শিশু রাফি যুক্ত হয়েছে — খেলার চেকে যান →',
+        s3_rafi_title: '✓ শিশু রাফি • ১৪ মাস বয়স',
+        s3_rafi_badge: '১৪ মাসের খেলার চেক চালু',
+        s3_rafi_desc: 'লবণাক্ত শুকনো মৌসুমের পর শিশু রাফি সময়ের আগে (৩৫ সপ্তাহে, ২.২ কেজি ওজনে) জন্মেছে। আমায়া তার গর্ভকালীন ইতিহাস সংরক্ষণ করে যাতে স্বাস্থ্যকর্মী ও ডাক্তার তাকে সঠিক সময়ে সহায়তা দিতে পারেন।',
+
+        s4_title: '১৫ সেকেন্ডের ঘরোয়া খেলার চেক',
+        s4_sub: '১৪ মাস বয়সে ছোট ব্লক তোলার সহজ খেলা',
+        s4_badge: '১৫ সেকেন্ড',
+        s4_cam_top: 'উজ্জ্বল ঘর • খেলার জন্য প্রস্তুত',
+        s4_cam_priv: 'শুধু আপনার ফোনে',
+        s4_cam_prompt: '“রাফিকে ১৫ সেকেন্ডের জন্য ছোট ব্লকটি তুলতে দিন”',
+        s4_btn_cry: 'শিশু কাঁদছে / অন্ধকার ঘর',
+        s4_btn_practice: '৪ দিন পর আবার পরীক্ষা করুন',
+        s4_res_init_h: 'খেলার চেক প্রস্তুত',
+        s4_res_init_p: 'উপরের যেকোনো বোতামে চাপ দিয়ে দেখুন আমায়া কীভাবে অযথা ভয় দূর করে এবং প্রয়োজনে স্বাস্থ্যকর্মীর জন্য সহজ নোট তৈরি করে।',
+        s4_priv_bar: 'আপনার ফোনেই গোপন থাকে — ভিডিও কখনো বাইরে যায় না',
+
+        s5_tab_mother: 'মায়ের জন্য বার্তা',
+        s5_tab_doc: 'ডাক্তার ও ক্লিনিক ভিউ',
+        s5_banner: 'শুধুমাত্র স্ক্রিনিং সহায়তা — এটি চিকিৎসা রোগ নির্ণয় নয়',
+        s5_sheet_tag: 'আমায়া ১-পৃষ্ঠার ক্লিনিক্যাল সারসংক্ষেপ',
+        s5_patient: 'শিশু রাফি • ১৪ মাস বয়স',
+        s5_meta: 'কয়রা, খুলনা • আইডি: AMY-KOY-0412',
+        s5_priority: 'অগ্রাধিকার পর্যালোচনা',
+        s5_c1_lbl: 'Gestational Sodium Load',
+        s5_c1_val: '840 mg/L (4.2x WHO 200 mg/L limit)',
+        s5_c2_lbl: 'Perinatal & Birth Outcome',
+        s5_c2_val: 'Preeclampsia Risk Flag • Preterm 35w+2d • LBW 2.2 kg',
+        s5_c3_h: '14-Month Fine-Motor Pincer Grasp Re-Test Verified:',
+        s5_c3_p: '১ম দিন ও ৪র্থ দিনের পুনঃপরীক্ষায় পিন্সার গ্রাস্প অসামঞ্জস্যতা যাচাইকৃত। রেফারেল: কমিউনিটি স্বাস্থ্যকর্মী / শিশু বিকাশ কেন্দ্র।',
+        s5_mother_note: 'রাফি খেলার চেকে খুব ভালো করেছে! এই সপ্তাহে আপনার স্থানীয় স্বাস্থ্যকর্মী বাড়িতে এসে হাতের সহজ খেলা দেখিয়ে দেবেন এবং শিশু বিকাশ কেন্দ্রের বিশেষজ্ঞের সাথে পরিচয় করিয়ে দেবেন।',
+        s5_cta: 'স্বাস্থ্যকর্মী / শিশু বিকাশ কেন্দ্রে পাঠান',
+        s5_cta_done: '✓ স্বাস্থ্যকর্মী ও শিশু বিকাশ কেন্দ্রে পাঠানো হয়েছে',
+        s5_print: '১-পৃষ্ঠার সারসংক্ষেপ প্রিন্ট / সেভ করুন',
+
+        promise_pill: 'পরিবারের নিরাপত্তার অঙ্গীকার',
+        promise_tag: 'সর্বদা সক্রিয়',
+        prom_1: 'ইংরেজি ও বাংলায় সহজ ভয়েস ও ছবির নির্দেশনা',
+        prom_2: 'আপনার ফোনেই গোপন থাকে — ভিডিও কখনো বাইরে যায় না',
+        prom_3: 'অযথা দুশ্চিন্তা এড়াতে ৪ দিনে ২ বার যাচাই করে',
+        prom_4: 'প্রকৃত স্বাস্থ্যকর্মী ও ডাক্তাররাই চূড়ান্ত সিদ্ধান্ত নেন',
+
+        tech_toggle_pill: 'চিকিৎসক ও সিস্টেম সুরক্ষা ভিউ',
+        tech_heading: 'আমায়া যেভাবে হিসাব যাচাই করে, চিকিৎসা সীমা মেনে চলে এবং কমিউনিটি সেবা যুক্ত করে',
+        tech_show: 'বিস্তারিত দেখুন +',
+        tech_hide: 'বন্ধ করুন −',
+        tech_c1_tag: '১. যাচাইকরণ পরীক্ষা',
+        tech_c1_h: 'নির্ধারিত মানদণ্ড ও ২-বার যাচাই প্রমাণ',
+        tech_c1_p: 'পানির সোডিয়াম বাজেট WHO ২০০ mg/L এবং দৈনিক ২,০০০ mg নিয়ম মেনে চলে। কান্না বা কম আলোয় খেলার চেক স্বয়ংক্রিয়ভাবে থামে এবং ৪ দিন পর পুনঃপরীক্ষা করে।',
+        tech_c2_tag: '২. নিরাপত্তা সীমারেখা',
+        tech_c2_h: 'নন-ডায়াগনস্টিক সুরক্ষা ও স্থানীয় গোপনীয়তা',
+        tech_c2_p: 'স্বয়ংক্রিয় রোগ নির্ণয় বা ওষুধের পরামর্শ কঠোরভাবে বন্ধ রাখে, ঝুঁকির ক্ষেত্রে চিকিৎসকের পর্যালোচনা নিশ্চিত করে এবং ভিডিও কেবল পরিবারের ফোনেই রাখে।',
+        tech_c3_tag: '৩. কমিউনিটি কেয়ার সংযোগ',
+        tech_c3_h: 'ক্লিনিক ও নিরাপদ পানি পয়েন্টে সুশৃঙ্খল সংযোগ',
+        tech_c3_p: 'গোপনীয়তা বজায় রেখে স্থানীয় নিরাপদ পানি পয়েন্টে সতর্কতা পাঠায় এবং কমিউনিটি স্বাস্থ্যকর্মী ও শিশু বিকাশ কেন্দ্রে ১-পৃষ্ঠার রেফারেল সারসংক্ষেপ পৌঁছে দেয়।',
+
+        footer_desc: 'উপকূলীয় নদী বদ্বীপে গর্ভকাল থেকে ৩ বছর বয়স পর্যন্ত অদৃশ্য পানির লবণাক্ততা থেকে মা ও শিশুদের সুরক্ষা।',
+        footer_privacy: 'গোপনীয়তার অঙ্গীকার: কোনো সেন্সর লাগবে না • ভিডিও কখনো আপনার ফোনের বাইরে যায় না • সর্বদা প্রকৃত স্বাস্থ্যকর্মীদের তত্ত্বাবধানে পরিচালিত।',
+        footer_top: 'উপরে ফিরে যান ↑',
+
+        toast_voice: 'ভয়েস চেক-ইন সম্পন্ন: আজকের পানি পরামর্শ আপডেট হয়েছে।',
+        toast_water: 'কয়রা কমিউনিটি নিরাপদ পানি পয়েন্টে অনুরোধ নিশ্চিত হয়েছে।',
+        toast_handover: 'গর্ভকালীন ইতিহাস নিরাপদে শিশু রাফির (১৪ মাস) সাথে যুক্ত হয়েছে।',
+        toast_cry: 'সাময়িক বিরতি: শিশু কাঁদছে বা ঘর অন্ধকার।',
+        toast_practice: '৪ দিনের পুনঃপরীক্ষা সম্পন্ন: স্বাস্থ্যকর্মীর জন্য নোট প্রস্তুত।',
+        toast_ref: 'স্বাস্থ্যকর্মী ও শিশু বিকাশ কেন্দ্রে ১-পৃষ্ঠার সারসংক্ষেপ পাঠানো হয়েছে।',
+        toast_print: '১-পৃষ্ঠার ক্লিনিক সারসংক্ষেপ প্রিন্ট বা সেভের জন্য প্রস্তুত।',
+      }
+    };
+
+    // ---------------------------------------------------------
+    // BILINGUAL TOOLKIT DATA (4 Interactive Items)
+    // ---------------------------------------------------------
+    const toolkitData = {
+      en: [
+        {
+          roomClass: 'bg-mint',
+          badge: 'Tool 01 • Everyday Water Safety',
+          heading: 'Know if your well water is safe without buying any testing kit',
+          desc: 'Just share your village, water source, and a quick voice note on how the water tastes. AMAYA checks local dry-season weather and warns you right away if salt levels are unsafe for pregnancy.',
+          visual: `
+            <div class="flex items-center justify-between text-xs font-bold text-canopy">
+              <span>Koyra Village • Shallow Tube-Well</span>
+              <span class="px-2.5 py-0.5 rounded-full bg-peach text-canopy">Too Salty for Pregnancy</span>
+            </div>
+            <div class="grid grid-cols-3 gap-2 text-xs">
+              <div class="bg-sage rounded-[12px] p-3"><div class="text-slate text-[11px]">Season</div><div class="font-bold text-canopy mt-0.5">Dry Months</div></div>
+              <div class="bg-skywash rounded-[12px] p-3"><div class="text-slate text-[11px]">Source</div><div class="font-bold text-deepteal mt-0.5">Tube-Well</div></div>
+              <div class="bg-cream rounded-[12px] p-3"><div class="text-slate text-[11px]">Taste</div><div class="font-bold text-canopy mt-0.5">Clearly Salty</div></div>
+            </div>`
+        },
+        {
+          roomClass: 'bg-cream',
+          badge: 'Tool 02 • Daily Water & Kitchen Plan',
+          heading: 'Simple kitchen and drinking tips when rainwater runs low',
+          desc: 'When fresh rainwater is scarce, AMAYA helps mothers stretch clean drinking water, skip salty dried fish (shutki) and extra table salt, and add local foods like banana, kachkola, and lentils.',
+          visual: `
+            <div class="flex items-center justify-between text-xs font-bold text-canopy">
+              <span>Today's Family Water &amp; Kitchen Plan</span>
+              <span class="px-2.5 py-0.5 rounded-full bg-mint text-canopy">3 Simple Habits</span>
+            </div>
+            <div class="text-xs text-graphite bg-sage rounded-[12px] p-3 leading-relaxed">
+              1. Save stored rainwater strictly for drinking (3 liters/day).<br/>
+              2. Avoid salty dried fish (shutki) &amp; cut cooking salt in half.<br/>
+              3. Eat banana, green banana (kachkola), and lentils daily.
+            </div>`
+        },
+        {
+          roomClass: 'bg-skywash',
+          badge: 'Tool 03 • 15-Second Home Play Check',
+          heading: 'Check your baby’s hand and body growth during everyday play',
+          desc: 'Follow a 15-second play prompt on your phone screen. Video never leaves your device—and if your baby is crying or the room is dim, AMAYA pauses gently until later.',
+          visual: `
+            <div class="flex items-center justify-between text-xs font-bold text-deepteal">
+              <span>14-Month Block-Picking Game</span>
+              <span class="px-2.5 py-0.5 rounded-full bg-mint text-canopy">Video Stays On-Device</span>
+            </div>
+            <div class="grid grid-cols-2 gap-2 text-xs">
+              <div class="bg-sage rounded-[12px] p-3"><div class="text-slate text-[11px]">Comfort Check</div><div class="font-bold text-canopy mt-0.5">Pauses if Crying</div></div>
+              <div class="bg-lilac rounded-[12px] p-3"><div class="text-slate text-[11px]">Double Check</div><div class="font-bold text-indigo mt-0.5">Re-Tests After 4 Days</div></div>
+            </div>`
+        },
+        {
+          roomClass: 'bg-peach',
+          badge: 'Tool 04 • Doctor-Ready 1-Page Summary',
+          heading: 'Clear clinic notes so doctors and health workers can help faster',
+          desc: 'AMAYA never replaces a doctor. When a baby needs extra support, it prepares a clear 1-page summary for your Community Health Worker and Shishu Bikash Kendra.',
+          visual: `
+            <div class="flex items-center justify-between text-xs font-bold text-canopy">
+              <span>Ready for Local Health Center</span>
+              <span class="px-2.5 py-0.5 rounded-full bg-cream text-canopy">Clinician-Reviewed</span>
+            </div>
+            <div class="text-xs text-graphite bg-cloud rounded-[12px] p-3 leading-relaxed">
+              Combines pregnancy water exposure, early birth weight (2.2 kg), and 14-month play check into one clear referral sheet.
+            </div>`
+        }
+      ],
+      bn: [
+        {
+          roomClass: 'bg-mint',
+          badge: 'সুবিধা ০১ • প্রতিদিনের পানি সুরক্ষা',
+          heading: 'কোনো পরীক্ষার কিট ছাড়াই জানুন আপনার পানি নিরাপদ কি না',
+          desc: 'শুধু আপনার গ্রাম, পানির উৎস এবং স্বাদ কেমন তা ভয়েস বা বাটনে জানান। আমায়া শুকনো মৌসুমের আবহাওয়া মিলিয়ে গর্ভাবস্থায় লবণের ঝুঁকি থাকলে সাথে সাথে সতর্ক করে।',
+          visual: `
+            <div class="flex items-center justify-between text-xs font-bold text-canopy">
+              <span>কয়রা গ্রাম • অগভীর টিউবওয়েল</span>
+              <span class="px-2.5 py-0.5 rounded-full bg-peach text-canopy">গর্ভাবস্থার জন্য বেশি লবণাক্ত</span>
+            </div>
+            <div class="grid grid-cols-3 gap-2 text-xs">
+              <div class="bg-sage rounded-[12px] p-3"><div class="text-slate text-[11px]">মৌসুম</div><div class="font-bold text-canopy mt-0.5">শুকনো মাস</div></div>
+              <div class="bg-skywash rounded-[12px] p-3"><div class="text-slate text-[11px]">উৎস</div><div class="font-bold text-deepteal mt-0.5">টিউবওয়েল</div></div>
+              <div class="bg-cream rounded-[12px] p-3"><div class="text-slate text-[11px]">স্বাদ</div><div class="font-bold text-canopy mt-0.5">স্পষ্ট নোনতা</div></div>
+            </div>`
+        },
+        {
+          roomClass: 'bg-cream',
+          badge: 'সুবিধা ০২ • দৈনিক পানি ও রান্নার পরিকল্পনা',
+          heading: 'বৃষ্টির পানি কমে গেলে রান্না ও পানি পানের সহজ পরামর্শ',
+          desc: 'বৃষ্টির পানি কম থাকলে আমায়া মায়েদের নিরাপদ পানি বাঁচিয়ে চলতে, লবণাক্ত শুঁটকি ও বাড়তি লবণ বাদ দিতে এবং কলা, কাঁচকলা ও ডাল খেতে সাহায্য করে।',
+          visual: `
+            <div class="flex items-center justify-between text-xs font-bold text-canopy">
+              <span>আজকের পানি ও রান্নাঘরের পরিকল্পনা</span>
+              <span class="px-2.5 py-0.5 rounded-full bg-mint text-canopy">৩টি সহজ অভ্যাস</span>
+            </div>
+            <div class="text-xs text-graphite bg-sage rounded-[12px] p-3 leading-relaxed">
+              ১. সংরক্ষিত বৃষ্টির পানি শুধু পান করার জন্য রাখুন (দৈনিক ৩ লিটার)।<br/>
+              ২. লবণাক্ত শুঁটকি বাদ দিন এবং রান্নায় লবণ অর্ধেক কমান।<br/>
+              ৩. প্রতিদিন পাকা কলা, কাঁচকলা ও ডাল খান।
+            </div>`
+        },
+        {
+          roomClass: 'bg-skywash',
+          badge: 'সুবিধা ০৩ • ১৫ সেকেন্ডের ঘরোয়া খেলার চেক',
+          heading: 'প্রতিদিনের খেলার মাঝেই শিশুর হাত ও শরীরের বৃদ্ধি দেখুন',
+          desc: 'ফোনের স্ক্রিনে ১৫ সেকেন্ডের সহজ খেলার নির্দেশনা অনুসরণ করুন। ভিডিও কখনো আপনার ফোনের বাইরে যায় না—আর শিশু কাঁদলে বা ঘর অন্ধকার থাকলে আমায়া বিরতি দেয়।',
+          visual: `
+            <div class="flex items-center justify-between text-xs font-bold text-deepteal">
+              <span>১৪ মাসে ছোট ব্লক তোলার খেলা</span>
+              <span class="px-2.5 py-0.5 rounded-full bg-mint text-canopy">ভিডিও ফোনেই গোপন থাকে</span>
+            </div>
+            <div class="grid grid-cols-2 gap-2 text-xs">
+              <div class="bg-sage rounded-[12px] p-3"><div class="text-slate text-[11px]">স্বস্তি পরীক্ষা</div><div class="font-bold text-canopy mt-0.5">কাঁদলে বিরতি দেয়</div></div>
+              <div class="bg-lilac rounded-[12px] p-3"><div class="text-slate text-[11px]">দ্বৈত যাচাই</div><div class="font-bold text-indigo mt-0.5">৪ দিন পর পুনঃপরীক্ষা</div></div>
+            </div>`
+        },
+        {
+          roomClass: 'bg-peach',
+          badge: 'সুবিধা ০৪ • ডাক্তারের জন্য ১-পৃষ্ঠার সারসংক্ষেপ',
+          heading: 'সহজ ক্লিনিক নোট যাতে ডাক্তার ও স্বাস্থ্যকর্মীরা দ্রুত সাহায্য করতে পারেন',
+          desc: 'আমায়া কখনোই ডাক্তারের বিকল্প নয়। শিশুর বাড়তি সহায়তা প্রয়োজন হলে এটি কমিউনিটি স্বাস্থ্যকর্মী ও শিশু বিকাশ কেন্দ্রের জন্য ১-পৃষ্ঠার স্পষ্ট সারসংক্ষেপ তৈরি করে।',
+          visual: `
+            <div class="flex items-center justify-between text-xs font-bold text-canopy">
+              <span>স্থানীয় স্বাস্থ্যকেন্দ্রের জন্য প্রস্তুত</span>
+              <span class="px-2.5 py-0.5 rounded-full bg-cream text-canopy">চিকিৎসক-পর্যালোচিত</span>
+            </div>
+            <div class="text-xs text-graphite bg-cloud rounded-[12px] p-3 leading-relaxed">
+              গর্ভকালীন পানির লবণাক্ততা, জন্মের ওজন (২.২ কেজি) এবং ১৪ মাসের খেলার চেক একসাথে একটি সহজ রেফারেল পাতায় সাজানো থাকে।
+            </div>`
+        }
+      ]
+    };
+
+    // ---------------------------------------------------------
+    // BILINGUAL STEP COMPANION GUIDANCE
+    // ---------------------------------------------------------
+    const stepSidebar = {
+      en: {
+        1: { badge: 'Family Guidance', title: 'Checking Water Without Any Sensors', desc: 'Amina does not need a lab test or water meter. AMAYA combines her village location, dry-season weather, and water taste to spot high salt early.' },
+        2: { badge: 'Daily Protection', title: 'Practical Steps When Water Is Scarce', desc: 'Instead of impossible advice, AMAYA balances limited rainwater with skipping salty dried fish (shutki) and adding local potassium-rich foods like banana, kachkola, and lentils.' },
+        3: { badge: 'Continuous Care', title: 'Never Losing a Baby’s Health Story', desc: 'When Baby Rafi arrives early at 2.2 kg, AMAYA automatically links his mother’s salty-water pregnancy record so health workers give him extra care.' },
+        4: { badge: 'Gentle Screening', title: 'Playful, Private, and Worry-Free', desc: 'The 15-second game stays private on Amina’s phone. If Rafi is crying or the room is dim, it pauses—and it re-tests after 4 days before suggesting extra help.' },
+        5: { badge: 'Medical Handoff', title: 'Clear Clinical Notes for Doctors', desc: 'In Step 5, AMAYA translates months of family care into standard medical terms so Community Health Workers and Shishu Bikash Kendra clinicians can act quickly.' }
+      },
+      bn: {
+        1: { badge: 'পারিবারিক নির্দেশনা', title: 'যেকোনো সেন্সর ছাড়াই পানি পরীক্ষা', desc: 'আমিনার কোনো ল্যাব টেস্ট বা মিটারের দরকার নেই। আমায়া তার গ্রামের অবস্থান, শুকনো মৌসুমের আবহাওয়া এবং পানির স্বাদ থেকে শুরুতেই লবণের ঝুঁকি ধরে ফেলে।' },
+        2: { badge: 'দৈনিক সুরক্ষা', title: 'পানির সংকটে বাস্তবসম্মত সমাধান', desc: 'কঠিন পরামর্শের বদলে আমায়া সীমিত বৃষ্টির পানির সাথে লবণাক্ত শুঁটকি বাদ দেওয়া এবং কলা, কাঁচকলা ও ডালের মতো সহজলভ্য খাবারের ভারসাম্য তৈরি করে।' },
+        3: { badge: 'অবিচ্ছিন্ন যত্ন', title: 'শিশুর স্বাস্থ্য ইতিহাস কখনো হারায় না', desc: 'শিশু রাফি ২.২ কেজি ওজনে সময়ের আগে জন্মালে আমায়া স্বয়ংক্রিয়ভাবে মায়ের গর্ভকালীন তথ্য যুক্ত করে যাতে স্বাস্থ্যকর্মীরা তাকে বাড়তি যত্ন দেন।' },
+        4: { badge: 'সহজ ও গোপনীয় চেক', title: 'আনন্দময়, গোপনীয় ও দুশ্চিন্তামুক্ত', desc: '১৫ সেকেন্ডের খেলাটি আমিনার ফোনেই গোপনভাবে চলে। রাফি কাঁদলে বা ঘর অন্ধকার থাকলে এটি থেমে যায় এবং ৪ দিন পর পুনঃপরীক্ষা করে।' },
+        5: { badge: 'চিকিৎসক সংযোগ', title: 'ডাক্তারদের জন্য স্পষ্ট ক্লিনিক্যাল নোট', desc: '৫ম ধাপে আমায়া পরিবারের তথ্যগুলোকে চিকিৎসাবিজ্ঞানের ভাষায় সাজিয়ে দেয় যাতে কমিউনিটি স্বাস্থ্যকর্মী ও শিশু বিকাশ কেন্দ্রের চিকিৎসকরা দ্রুত ব্যবস্থা নিতে পারেন।' }
+      }
+    };
+
+    // ---------------------------------------------------------
+    // CUSTOM TOAST HELPER
+    // ---------------------------------------------------------
+    let toastTimer = null;
+    function showToast(msg) {
+      const box = document.getElementById('toast-container');
+      document.getElementById('toast-text').textContent = msg;
+      box.classList.remove('opacity-0', '-translate-y-2', 'pointer-events-none');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        box.classList.add('opacity-0', '-translate-y-2', 'pointer-events-none');
+      }, 3200);
+    }
+
+    // ---------------------------------------------------------
+    // SYNCHRONIZED EN / বাংলা LANGUAGE SWITCHER
+    // ---------------------------------------------------------
+    function setLanguage(lang) {
+      currentLang = lang;
+      const dict = i18n[lang];
+
+      document.querySelectorAll('[data-i18n]').forEach((el) => {
+        const key = el.getAttribute('data-i18n');
+        if (dict[key]) el.innerHTML = dict[key];
+      });
+
+      document.querySelectorAll('.lang-en-btn').forEach((btn) => {
+        btn.className = lang === 'en'
+          ? 'lang-en-btn px-3 py-1 rounded-full text-xs font-semibold bg-canopy text-paper transition-colors'
+          : 'lang-en-btn px-3 py-1 rounded-full text-xs font-semibold text-graphite hover:text-ink transition-colors';
+      });
+      document.querySelectorAll('.lang-bn-btn').forEach((btn) => {
+        btn.className = lang === 'bn'
+          ? 'lang-bn-btn px-3 py-1 rounded-full text-xs font-semibold bg-canopy text-paper transition-colors font-bn'
+          : 'lang-bn-btn px-3 py-1 rounded-full text-xs font-semibold text-graphite hover:text-ink transition-colors font-bn';
+      });
+
+      selectToolkit(currentToolkitIdx);
+      updateStep1();
+      setScarcity(isScarceMode);
+      renderPlayCheckState();
+      goToStep(currentStep);
+
+      document.getElementById('tech-toggle-icon').textContent = techOpen ? dict.tech_hide : dict.tech_show;
+      document.getElementById('btn-autoplay').textContent = autoPlayTimer ? dict.btn_stop : dict.btn_autoplay;
+    }
+
+    // ---------------------------------------------------------
+    // INTERACTIVE TOOLKIT HANDLER
+    // ---------------------------------------------------------
+    function selectToolkit(idx) {
+      currentToolkitIdx = idx;
+      const item = toolkitData[currentLang][idx];
+      document.querySelectorAll('.tk-item').forEach((btn, i) => {
+        btn.className = i === idx
+          ? 'tk-item w-full text-left flex items-center gap-3.5 p-4 rounded-[16px] bg-paper text-canopy transition-colors'
+          : 'tk-item w-full text-left flex items-center gap-3.5 p-4 rounded-[16px] bg-transparent hover:bg-paper/60 text-canopy transition-colors';
+      });
+      const room = document.getElementById('tk-room');
+      room.className = `${item.roomClass} rounded-[24px] p-8 space-y-6 transition-colors`;
+      document.getElementById('tk-badge').textContent = item.badge;
+      document.getElementById('tk-heading').textContent = item.heading;
+      document.getElementById('tk-desc').textContent = item.desc;
+      document.getElementById('tk-visual').innerHTML = item.visual;
+    }
+
+    // ---------------------------------------------------------
+    // 5-STEP GUIDED FAMILY JOURNEY NAVIGATION
+    // ---------------------------------------------------------
+    function goToStep(step) {
+      currentStep = step;
+      const dict = i18n[currentLang];
+
+      for (let i = 1; i <= 5; i++) {
+        document.getElementById(`step-${i}`).classList.toggle('hidden', i !== step);
+      }
+
+      document.querySelectorAll('.step-pill').forEach((btn) => {
+        const s = Number(btn.getAttribute('data-step'));
+        if (s === step) {
+          btn.className = 'step-pill flex-1 min-w-[140px] px-4 py-2.5 rounded-[40px] text-xs sm:text-sm font-semibold bg-canopy text-paper transition-colors text-center';
+        } else if (s < step) {
+          btn.className = 'step-pill flex-1 min-w-[140px] px-4 py-2.5 rounded-[40px] text-xs sm:text-sm font-semibold bg-mint text-canopy transition-colors text-center';
+        } else {
+          btn.className = 'step-pill flex-1 min-w-[140px] px-4 py-2.5 rounded-[40px] text-xs sm:text-sm font-semibold bg-paper text-graphite hover:text-canopy transition-colors text-center';
+        }
+      });
+
+      document.getElementById('btn-demo-next').textContent = step === 5 ? dict.btn_restart : dict.btn_next;
+      const stepLabel = currentLang === 'en' ? `Step ${step} of 5` : `ধাপ ${step} / ৫`;
+      document.getElementById('app-step-tag').textContent = stepLabel;
+
+      const av = document.getElementById('app-avatar');
+      const pn = document.getElementById('app-persona');
+      const ps = document.getElementById('app-sub');
+      if (step <= 2) {
+        av.textContent = 'A';
+        pn.textContent = currentLang === 'en' ? 'Amina (28 Weeks Pregnant)' : 'আমিনা (২৮ সপ্তাহের গর্ভবতী)';
+        ps.textContent = currentLang === 'en' ? "Koyra, Khulna • Mother's View" : 'কয়রা, খুলনা • মায়ের স্ক্রিন';
+      } else if (step === 3 && !handoverDone) {
+        av.textContent = 'A';
+        pn.textContent = currentLang === 'en' ? 'Amina → Baby Rafi' : 'আমিনা → শিশু রাফি';
+        ps.textContent = currentLang === 'en' ? 'Koyra, Khulna • Family Record' : 'কয়রা, খুলনা • পারিবারিক তথ্য';
+      } else if (step === 5) {
+        av.textContent = 'Dr';
+        pn.textContent = currentLang === 'en' ? 'Doctor & Clinic Summary' : 'ডাক্তার ও ক্লিনিক সারসংক্ষেপ';
+        ps.textContent = currentLang === 'en' ? 'Baby Rafi (14 Months Old)' : 'শিশু রাফি (১৪ মাস বয়স)';
+      } else {
+        av.textContent = 'R';
+        pn.textContent = currentLang === 'en' ? 'Baby Rafi (14 Months Old)' : 'শিশু রাফি (১৪ মাস বয়স)';
+        ps.textContent = currentLang === 'en' ? "Koyra, Khulna • Mother's View" : 'কয়রা, খুলনা • মায়ের স্ক্রিন';
+      }
+
+      const side = stepSidebar[currentLang][step];
+      document.getElementById('side-badge').textContent = side.badge;
+      document.getElementById('side-step-num').textContent = currentLang === 'en' ? `Step ${step} / 5` : `ধাপ ${step} / ৫`;
+      document.getElementById('side-title').textContent = side.title;
+      document.getElementById('side-desc').textContent = side.desc;
+    }
+
+    function nextStep() {
+      stopAutoPlay();
+      goToStep(currentStep < 5 ? currentStep + 1 : 1);
+    }
+
+    function stopAutoPlay() {
+      if (autoPlayTimer) {
+        clearInterval(autoPlayTimer);
+        autoPlayTimer = null;
+        document.getElementById('btn-autoplay').textContent = i18n[currentLang].btn_autoplay;
+      }
+    }
+
+    function toggleAutoPlay() {
+      if (autoPlayTimer) {
+        stopAutoPlay();
+        return;
+      }
+      goToStep(1);
+      simulateVoice();
+      document.getElementById('btn-autoplay').textContent = i18n[currentLang].btn_stop;
+      autoPlayTimer = setInterval(() => {
+        if (currentStep === 1) {
+          goToStep(2);
+          setScarcity(true);
+        } else if (currentStep === 2) {
+          goToStep(3);
+          runBirthHandover();
+        } else if (currentStep === 3) {
+          goToStep(4);
+          testPlayCheck('practice');
+        } else if (currentStep === 4) {
+          goToStep(5);
+          stopAutoPlay();
+        } else {
+          stopAutoPlay();
+        }
+      }, 2800);
+    }
+
+    // ---------------------------------------------------------
+    // STEP 1: DAILY WATER SALT CHECK
+    // ---------------------------------------------------------
+    function updateStep1() {
+      const z = document.getElementById('s1-zone').value;
+      const s = document.getElementById('s1-source').value;
+      const t = document.getElementById('s1-taste').value;
+
+      let score = 20;
+      if (z === 'koyra') score += 30;
+      if (z === 'shyamnagar') score += 35;
+      if (s === 'shallow') score += 20;
+      if (s === 'pond') score += 15;
+      if (s === 'rain') score -= 25;
+      if (t === 'salty') score += 15;
+      if (t === 'slightly') score += 5;
+      if (t === 'sweet') score -= 20;
+      score = Math.max(12, Math.min(92, score));
+
+      document.getElementById('s1-bar').style.width = `${score}%`;
+
+      const box = document.getElementById('s1-gauge-box');
+      const badge = document.getElementById('s1-badge');
+      const headline = document.getElementById('s1-headline');
+      const note = document.getElementById('s1-note');
+
+      if (score >= 60) {
+        box.className = 'bg-peach rounded-[16px] p-4 space-y-2.5';
+        badge.textContent = currentLang === 'en' ? 'HIGH SALT' : 'বেশি লবণ';
+        headline.textContent = currentLang === 'en'
+          ? 'Your water has too much salt for pregnancy today—switch to stored rainwater for drinking.'
+          : 'আজ আপনার পানিতে গর্ভাবস্থার জন্য অতিরিক্ত লবণ রয়েছে—পান করার জন্য সংরক্ষিত বৃষ্টির পানি ব্যবহার করুন।';
+        note.textContent = currentLang === 'en'
+          ? "Too much water salt can raise your blood pressure and make baby arrive early. Let's keep both of you safe today."
+          : 'অতিরিক্ত পানির লবণ আপনার রক্তচাপ বাড়াতে পারে এবং শিশুকে সময়ের আগে জন্ম দিতে পারে। চলুন আজ দুজনকেই সুরক্ষিত রাখি।';
+      } else if (score >= 35) {
+        box.className = 'bg-cream rounded-[16px] p-4 space-y-2.5';
+        badge.textContent = currentLang === 'en' ? 'MODERATE SALT' : 'মাঝারি লবণ';
+        headline.textContent = currentLang === 'en'
+          ? 'Your water has noticeable salt today—drink stored rainwater when possible.'
+          : 'আজ আপনার পানিতে কিছুটা লবণ রয়েছে—সম্ভব হলে সংরক্ষিত বৃষ্টির পানি পান করুন।';
+        note.textContent = currentLang === 'en'
+          ? 'Keep cooking salt light today and enjoy potassium-rich foods like banana and lentils.'
+          : 'আজ রান্নায় লবণ কম রাখুন এবং কলা ও ডালের মতো পুষ্টিকর খাবার খান।';
+      } else {
+        box.className = 'bg-mint rounded-[16px] p-4 space-y-2.5';
+        badge.textContent = currentLang === 'en' ? 'SAFE WATER' : 'নিরাপদ পানি';
+        headline.textContent = currentLang === 'en'
+          ? 'Your drinking water looks clean and safe for pregnancy today!'
+          : 'আজ আপনার খাবার পানি গর্ভাবস্থার জন্য পরিষ্কার ও নিরাপদ আছে!';
+        note.textContent = currentLang === 'en'
+          ? 'Keep drinking plenty of clean rainwater and eating fresh fruits and greens.'
+          : 'পর্যাপ্ত পরিষ্কার বৃষ্টির পানি পান করুন এবং তাজা ফল ও শাকসবজি খান।';
+      }
+    }
+
+    function simulateVoice() {
+      const waves = document.getElementById('voice-waves');
+      const txt = document.getElementById('voice-text');
+      const lbl = document.getElementById('voice-label');
+      waves.classList.remove('hidden');
+      lbl.textContent = i18n[currentLang].s1_voice_listening;
+
+      setTimeout(() => {
+        waves.classList.add('hidden');
+        txt.classList.remove('hidden');
+        lbl.textContent = i18n[currentLang].s1_voice_done;
+        document.getElementById('s1-zone').value = 'koyra';
+        document.getElementById('s1-source').value = 'shallow';
+        document.getElementById('s1-taste').value = 'salty';
+        updateStep1();
+        showToast(i18n[currentLang].toast_voice);
+      }, 750);
+    }
+
+    // ---------------------------------------------------------
+    // STEP 2: DAILY WATER & KITCHEN PLAN
+    // ---------------------------------------------------------
+    function setScarcity(scarce) {
+      isScarceMode = scarce;
+      const bf = document.getElementById('s2-btn-fresh');
+      const bs = document.getElementById('s2-btn-scarce');
+
+      if (scarce) {
+        bs.className = 'py-2 px-3 rounded-[40px] text-xs font-semibold bg-canopy text-paper transition-colors';
+        bf.className = 'py-2 px-3 rounded-[40px] text-xs font-semibold text-graphite transition-colors';
+        document.getElementById('s2-total').textContent = currentLang === 'en' ? 'Balanced Safely' : 'নিরাপদ ভারসাম্য রক্ষিত';
+        document.getElementById('s2-bar-water').style.width = '62%';
+        document.getElementById('s2-bar-food').style.width = '22%';
+        document.getElementById('s2-water-lbl').textContent = currentLang === 'en' ? 'Drinking Water: Mixed Carefully' : 'পানীয় জল: সতর্ক মিশ্রণ';
+        document.getElementById('s2-food-lbl').textContent = currentLang === 'en' ? 'Kitchen Meals: Low-Salt Plan' : 'রান্নাঘর: কম লবণের খাবার';
+        document.getElementById('s2-ration').textContent = currentLang === 'en'
+          ? 'Save 3 liters of rainwater strictly for your drinking bottle today, and avoid cooking rice broth with salty tube-well water.'
+          : 'আজ আপনার পানির বোতলের জন্য ৩ লিটার বৃষ্টির পানি আলাদা রাখুন এবং লবণাক্ত টিউবওয়েলের পানিতে ভাতের মাড় রান্না এড়িয়ে চলুন।';
+        document.getElementById('s2-nut').textContent = currentLang === 'en'
+          ? 'Skip salty dried fish (shutki) and extra table salt; add banana, green banana (kachkola), and lentils to protect your blood pressure.'
+          : 'লবণাক্ত শুঁটকি ও বাড়তি লবণ বাদ দিন; রক্তচাপ নিয়ন্ত্রণে রাখতে পাকা কলা, কাঁচকলা ও ডাল খান।';
+      } else {
+        bf.className = 'py-2 px-3 rounded-[40px] text-xs font-semibold bg-canopy text-paper transition-colors';
+        bs.className = 'py-2 px-3 rounded-[40px] text-xs font-semibold text-graphite transition-colors';
+        document.getElementById('s2-total').textContent = currentLang === 'en' ? 'Freshwater Day' : 'মিঠা পানির দিন';
+        document.getElementById('s2-bar-water').style.width = '20%';
+        document.getElementById('s2-bar-food').style.width = '45%';
+        document.getElementById('s2-water-lbl').textContent = currentLang === 'en' ? 'Drinking Water: Clean Rainwater' : 'পানীয় জল: পরিষ্কার বৃষ্টির পানি';
+        document.getElementById('s2-food-lbl').textContent = currentLang === 'en' ? 'Kitchen Meals: Light & Balanced' : 'রান্নাঘর: পরিমিত ও সুষম';
+        document.getElementById('s2-ration').textContent = currentLang === 'en'
+          ? 'Use clean harvested rainwater for both drinking (3 liters) and family cooking today.'
+          : 'আজ পান করা (৩ লিটার) এবং পরিবারের রান্নার জন্য পরিষ্কার বৃষ্টির পানি ব্যবহার করুন।';
+        document.getElementById('s2-nut').textContent = currentLang === 'en'
+          ? 'Enjoy balanced home meals with fresh vegetables, lentils, banana, and daily calcium foods.'
+          : 'তাজা সবজি, ডাল, কলা এবং দৈনিক ক্যালসিয়ামযুক্ত সুষম ঘরোয়া খাবার খান।';
+      }
+    }
+
+    function requestWaterDelivery() {
+      document.getElementById('btn-ngo-a2a').textContent = i18n[currentLang].s2_cta_done;
+      showToast(i18n[currentLang].toast_water);
+    }
+
+    // ---------------------------------------------------------
+    // STEP 3: SAFE BIRTH & BABY HANDOVER
+    // ---------------------------------------------------------
+    function runBirthHandover() {
+      handoverDone = true;
+      document.getElementById('s3-rafi').classList.remove('hidden');
+      const btn = document.getElementById('btn-handover');
+      btn.textContent = i18n[currentLang].s3_cta_done;
+      btn.onclick = () => goToStep(4);
+      goToStep(3);
+      showToast(i18n[currentLang].toast_handover);
+    }
+
+    // ---------------------------------------------------------
+    // STEP 4: 15-SECOND HOME PLAY CHECK
+    // ---------------------------------------------------------
+    function testPlayCheck(mode) {
+      playCheckMode = mode;
+      renderPlayCheckState();
+      showToast(mode === 'cry' ? i18n[currentLang].toast_cry : i18n[currentLang].toast_practice);
+    }
+
+    function renderPlayCheckState() {
+      const frame = document.getElementById('s4-frame');
+      const flbl = document.getElementById('s4-frame-label');
+      const laser = document.getElementById('s4-laser');
+      const res = document.getElementById('s4-result');
+      const rTitle = document.getElementById('s4-res-title');
+      const rDesc = document.getElementById('s4-res-desc');
+
+      if (playCheckMode === 'init') {
+        frame.className = 'absolute inset-3 border-2 border-dashed border-leaf rounded-[12px] pointer-events-none flex flex-col justify-between p-2';
+        flbl.textContent = i18n[currentLang].s4_cam_top;
+        laser.classList.remove('hidden');
+        res.className = 'bg-sage rounded-[16px] p-3.5 text-xs space-y-1';
+        rTitle.textContent = i18n[currentLang].s4_res_init_h;
+        rDesc.textContent = i18n[currentLang].s4_res_init_p;
+      } else if (playCheckMode === 'cry') {
+        frame.className = 'absolute inset-3 border-2 border-dashed border-cream rounded-[12px] pointer-events-none flex flex-col justify-between p-2';
+        flbl.textContent = currentLang === 'en' ? 'PAUSED • COMFORT CHECK' : 'বিরতি • স্বস্তি পরীক্ষা';
+        laser.classList.add('hidden');
+        res.className = 'bg-cream rounded-[16px] p-3.5 text-xs space-y-1';
+        rTitle.textContent = currentLang === 'en'
+          ? 'Gentle Comfort Pause — Baby is crying or room is dim.'
+          : 'স্বস্তির বিরতি — শিশু কাঁদছে বা ঘর অন্ধকার।';
+        rDesc.textContent = currentLang === 'en'
+          ? 'No alarm raised! Try again later when Rafi is rested and in bright daylight.'
+          : 'কোনো ভয়ের সংকেত দেওয়া হয়নি! রাফি হাসিখুশি থাকলে দিনের আলোয় পরে আবার চেষ্টা করুন।';
+      } else {
+        frame.className = 'absolute inset-3 border-2 border-dashed border-orchid rounded-[12px] pointer-events-none flex flex-col justify-between p-2';
+        flbl.textContent = currentLang === 'en' ? '4-DAY RE-TEST VERIFIED' : '৪ দিন পর পুনঃপরীক্ষা সম্পন্ন';
+        laser.classList.remove('hidden');
+        res.className = 'bg-peach rounded-[16px] p-3.5 text-xs space-y-1';
+        rTitle.textContent = currentLang === 'en'
+          ? 'Checked again after 4 days — Rafi needs gentle hand-play support.'
+          : '৪ দিন পর পুনঃপরীক্ষায় নিশ্চিত — রাফির হাতের খেলার জন্য বাড়তি সহায়তা প্রয়োজন।';
+        rDesc.textContent = currentLang === 'en'
+          ? 'Friendly health-worker note prepared for your local clinic visit.'
+          : 'আপনার স্থানীয় স্বাস্থ্যকর্মী ও ক্লিনিক ভিজিটের জন্য সহজ নোট তৈরি হয়েছে।';
+      }
+    }
+
+    // ---------------------------------------------------------
+    // STEP 5: DOCTOR & CLINIC 1-PAGE SUMMARY
+    // ---------------------------------------------------------
+    function setBriefView(view) {
+      briefViewMode = view;
+      const bm = document.getElementById('s5-btn-mother');
+      const bd = document.getElementById('s5-btn-doc');
+      const bodyM = document.getElementById('s5-body-mother');
+      const bodyD = document.getElementById('s5-body-clinician');
+
+      if (view === 'mother') {
+        bm.className = 'py-1.5 px-3 rounded-[40px] text-xs font-semibold bg-canopy text-paper transition-colors';
+        bd.className = 'py-1.5 px-3 rounded-[40px] text-xs font-semibold text-graphite transition-colors';
+        bodyM.classList.remove('hidden');
+        bodyD.classList.add('hidden');
+      } else {
+        bd.className = 'py-1.5 px-3 rounded-[40px] text-xs font-semibold bg-canopy text-paper transition-colors';
+        bm.className = 'py-1.5 px-3 rounded-[40px] text-xs font-semibold text-graphite transition-colors';
+        bodyD.classList.remove('hidden');
+        bodyM.classList.add('hidden');
+      }
+    }
+
+    function confirmReferral() {
+      document.getElementById('btn-confirm-sbk').textContent = i18n[currentLang].s5_cta_done;
+      showToast(i18n[currentLang].toast_ref);
+    }
+
+    // ---------------------------------------------------------
+    // COLLAPSIBLE CLINICIAN & SYSTEM SAFETY VIEW
+    // ---------------------------------------------------------
+    function toggleTechDrawer() {
+      techOpen = !techOpen;
+      document.getElementById('tech-drawer').classList.toggle('hidden', !techOpen);
+      document.getElementById('tech-toggle-icon').textContent = techOpen
+        ? i18n[currentLang].tech_hide
+        : i18n[currentLang].tech_show;
+    }
+
+    // Initialize on load
+    window.addEventListener('DOMContentLoaded', () => {
+      setLanguage('en');
+      goToStep(1);
+    });
+  </script>
+</body>
+</html>
